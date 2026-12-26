@@ -35,3 +35,7 @@ Commit times (UTC+7) in the authors' working repository, 2026-12-25 unless state
 | B17 | 16:33 | 16:38 |
 
 For B19 to B26 the written plan precedes the run in the working note, but plan and result share one commit (23:17 and 23:51 on 2026-12-25, 00:42 on 2026-12-26), so the repository history does not show the order. B1 to B3 have no earlier plan (post hoc).
+
+## Origin of the figure-frame files (B19, B20)
+
+The two files `v3/results/addenda/figure_frame_20261225_b19.csv` and `.json` hold values derived from one frame of the RADIal dataset (Valeo): scores of our network, cell labels derived from the annotation, and a path; they hold no raw radar data and no camera image. The terms of the dataset are not stated in its repository. We wrote to the contact named there (email of 9 December 2026; a second address bounced) and opened an issue on the licence (`valeoai/RADIal#85`), and have received no answer. We will remove the files if the data owner asks us to.

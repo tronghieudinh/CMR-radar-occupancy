@@ -35,6 +35,8 @@ The datasets are not redistributed. Get them from their authors.
 
 The FFT-RadNet code and the beamforming calibration table of RADIal belong to Valeo and are not part of this repository; `Code/radar_missctl/missctl/model/valeo_fftradnet.py` loads the network from a checkout that you obtain yourself.
 
+**One frame of RADIal.** The two files `v3/results/addenda/figure_frame_20261225_b19.csv` and `.json` hold values derived from one frame of the RADIal dataset (Valeo): scores of our network, cell labels derived from the annotation, and a path; they hold no raw radar data and no camera image. The terms of the dataset are not stated in its repository. We wrote to the contact named there (email of 9 December 2026; a second address bounced) and opened an issue on the licence (`valeoai/RADIal#85`), and have received no answer. We will remove the files if the data owner asks us to.
+
 ## Install
 
 Python 3.12. `pip install -r requirements-v3.txt` (PyTorch is needed only for the learned baselines, their tests, and training).
