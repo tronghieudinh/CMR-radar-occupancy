@@ -22,7 +22,7 @@ Experiments use RADIal and Boreas. The design and the predictions were written b
 | `formal/` | Lean 4 formalization of the finite-sample arguments |
 | `Code/radar_missctl/` | data preparation, network training and logit export for RADIal and Boreas; only the commands `download-boreas`, `prepare-boreas`, and `train` of `main.py` belong to this release |
 
-Each release of this repository is archived on Zenodo with identical content. Zenodo assigns the DOI when the release is published; it is then added to `CITATION.cff` and to the release notes.
+Each release of this repository is archived on Zenodo with identical content (concept DOI, which always points to the latest release): [doi:10.5281/zenodo.25650107](https://doi.org/10.5281/zenodo.25650107).
 
 ## Datasets
 

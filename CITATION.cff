@@ -4,6 +4,10 @@ title: "Conformal Risk Control for Automotive Radar Occupancy Grids Under Tempor
 type: software
 license: BSD-3-Clause
 repository-code: "https://github.com/tronghieudinh/CMR-radar-occupancy"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25650107"
+    description: "Zenodo archive (concept DOI) of all releases of this repository"
 authors:
   - family-names: Hoang
     given-names: Trong-Minh
