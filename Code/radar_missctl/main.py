@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""radar_missctl - constant-miss-rate thresholds for radar occupancy grids (single entry point).
+
+Data (Boreas)       download-boreas | prepare-boreas | fake-boreas
+Networks            train
+Experiments         calibrate | control | plan | report | all          (per dataset, --config configs/<dataset>.yaml)
+Diagnostics         check (guarantee per protocol and rule) | shift (shift ratio, Proposition 3) | status
+Paper               paper (cross-dataset tables, figures and numbers; --config configs/paper.yaml)
+Deployment          threshold (fit a constant-miss-rate threshold on labelled frames and save it)
+Checks              test (unit tests) | demo (synthetic data through the whole pipeline)
+
+Run `python main.py <command> -h` for the options of a command.
+"""
+import argparse
+import os
+import shutil
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from missctl.data import io  # noqa: E402
+
+
+def log(msg):
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def load_cfg(a):
+    cfg = io.override(io.load_config(a.config), a.set)
+    return cfg, (a.runs or cfg["data"]["runs"])
+
+
+# --------------------------------------------------------------------------- experiment steps
+def step_calibrate(cfg, runs, force):
+    from missctl.experiments import calibrate
+    for r in runs:
+        if force or not os.path.exists(calibrate.params_path(cfg, r)):
+            calibrate.fit_run(cfg, r, log)
+        if force or not os.path.exists(io.out_path(cfg, "parts", "calibration", f"{r}.csv")):
+            calibrate.measure_run(cfg, r, log)
+
+
+def step_control(cfg, runs, force):
+    from missctl.experiments import evaluate
+    for r in runs:
+        if force or not os.path.exists(io.out_path(cfg, "parts", "control", f"{r}.csv")):
+            evaluate.run(cfg, r, log, force=force)
+
+
+def step_plan(cfg, runs, force):
+    from missctl.experiments import calibrate, planning
+    for r in runs:
+        for c in cfg["planning"]["calibrators"]:
+            if c not in calibrate.available(cfg, r):
+                continue
+            d = io.out_path(cfg, "parts", "planning", r, c, "x")
+            if force:
+                shutil.rmtree(os.path.dirname(d), ignore_errors=True)
+            planning.run(cfg, r, c, log)
+    planning.summarize(cfg, log)
+
+
+def step_report(cfg, runs, force):
+    from missctl.paper import report
+    nums = report.build(cfg, log)
+    for k, v in nums.items():
+        print(f"  {k:40s} {v:.5g}")
+
+
+STEPS = {"calibrate": [step_calibrate], "control": [step_control], "plan": [step_plan], "report": [step_report],
+         "all": [step_calibrate, step_control, step_plan, step_report]}
+
+
+def cmd_steps(a):
+    cfg, runs = load_cfg(a)
+    for f in STEPS[a.command]:
+        log(f"== {f.__name__[5:]}")
+        f(cfg, runs, a.force)
+
+
+def cmd_status(a):
+    cfg, runs = load_cfg(a)
+    for r in runs:
+        st = [("calibrate", os.path.exists(io.out_path(cfg, "parts", "calibration", f"{r}.csv"))),
+              ("control", os.path.exists(io.out_path(cfg, "parts", "control", f"{r}.csv")))]
+        pdir = os.path.dirname(io.out_path(cfg, "parts", "planning", r, "x"))
+        n = sum(len(fs) for _, _, fs in os.walk(pdir)) if os.path.isdir(pdir) else 0
+        print(f"{r}: " + "  ".join(f"{k}={'done' if v else '-'}" for k, v in st) + f"  planning chunks={n}")
+    print("report:", "done" if os.path.exists(io.out_path(cfg, "summary.md")) else "-")
+
+
+# --------------------------------------------------------------------------- diagnostics
+def cmd_check(a):
+    from missctl.paper import assemble
+    out = a.out or io.override(io.load_config(a.config), a.set)["output"]["dir"]
+    assemble.guarantee_check(out, a.m)
+
+
+def cmd_shift(a):
+    """Shift ratio of the uncalibrated network at gamma_0 between validation and test (needs the logits)."""
+    import numpy as np
+    from missctl.core.detection import sigmoid
+    from missctl.core.validity import shift_ratio
+    cfg, runs = load_cfg(a)
+    g0, edges = cfg["control"]["gamma0"], cfg["geometry"]["range_bin_edges"]
+    rows, R = [], []
+    for run in runs:
+        va, te = io.load_split(cfg, run, "val"), io.load_split(cfg, run, "test")
+        r = shift_ratio((sigmoid(va.z), va.y, va.valid), (sigmoid(te.z), te.y, te.valid), g0, edges)
+        R.append([r["all"]] + r["bins"])
+        rows.append(dict(run=run, rho_all=r["all"], **{f"rho_bin{b}": v for b, v in enumerate(r["bins"])}))
+        print(f"{run}: rho {r['all']:.3f} | per bin " + " ".join(f"{v:.3f}" for v in r["bins"]))
+    m = np.mean(R, axis=0)
+    print("mean: rho {:.3f} | per bin ".format(m[0]) + " ".join(f"{v:.3f}" for v in m[1:]))
+    io.write_csv(a.csv or io.out_path(cfg, "shift_ratio.csv"), rows)
+    if a.tex:
+        names = ["Near", "Mid", "Far"] + [f"Bin{b}" for b in range(3, len(m) - 1)]
+        io.write_text(a.tex, "% generated by radar_missctl (main.py shift) -- do not edit\n"
+                      + f"\\newcommand{{\\NumShiftAll{a.tag}}}{{{m[0]:.2f}}}\n"
+                      + "".join(f"\\newcommand{{\\NumShift{n}{a.tag}}}{{{v:.2f}}}\n" for n, v in zip(names, m[1:])))
+
+
+# --------------------------------------------------------------------------- paper
+def cmd_paper(a):
+    from missctl.paper import assemble, report
+    P = io.load_config(a.config)
+    base = os.path.dirname(os.path.abspath(a.config))
+    path = lambda p: os.path.normpath(os.path.join(base, p))       # noqa: E731  paths are relative to paper.yaml
+    M = path(P["manuscript"])
+    tables, data = os.path.join(M, "tables"), os.path.join(M, "data")
+    ds = P["datasets"]
+    for name, d in ds.items():
+        log(f"== report {name}")
+        cfg = io.override(io.load_config(path(d["config"])),
+                          [f"output.dir={path(d['outputs'])}", f"report.paper_dir={path(d['paper_dir'])}"])
+        report.build(cfg, log)
+    a_name, b_name = list(ds)[:2]
+    log("== cross-dataset tables")
+    assemble.comparison_table(path(ds[a_name]["paper_dir"]), path(ds[b_name]["paper_dir"]), tables,
+                              (P.get("names") or [a_name, b_name]))
+    assemble.guarantee_table(path(ds[a_name]["outputs"]), path(ds[b_name]["outputs"]), tables)
+    if P.get("preliminary"):
+        assemble.guarantee_macros_only(path(P["preliminary"]), os.path.join(tables, "numbers_guarantee_p1.tex"), "C")
+    if P.get("by_drive"):
+        assemble.validity_table(path(ds[b_name]["outputs"]), path(P["by_drive"]), tables)
+    assemble.derived_numbers(tables)
+    if a.simulate or not os.path.exists(os.path.join(tables, "numbers_sim.tex")):
+        log("== block simulation (a few minutes)")
+        s = P.get("simulation", {})
+        assemble.block_simulation(tables, os.path.join(data, "fig8_block_sim.csv"), reps=s.get("reps", 500), log=log)
+    if not os.path.exists(os.path.join(tables, "numbers_shift.tex")):
+        log("note: tables/numbers_shift.tex missing; create it with `main.py shift ... --tex` (needs the logits)")
+    assemble.shift_figure(tables, os.path.join(data, "fig9_shift_bound.csv"))
+    log(f"paper material written to {M}; compile with: cd {M} && pdflatex main.tex && pdflatex main.tex")
+
+
+# --------------------------------------------------------------------------- deployment
+def cmd_threshold(a):
+    import numpy as np
+    from missctl.core.threshold import MissRateController
+    from missctl.experiments.calibrate import get_scores
+    cfg, _ = load_cfg(a)
+    va = io.load_split(cfg, a.run, "val")
+    s = get_scores(cfg, a.run, a.calibrator, "val")
+    groups = io.sequence_groups(va.frame_ids, cfg["data"]["sequence_regex"], fallback=cfg["data"].get("block_fallback", False)) if a.block else None
+    ctl = MissRateController(a.alpha, a.rule, cfg["geometry"]["range_bin_edges"], cfg["control"]["clutter_levels"],
+                             cfg["control"]["n_levels"], cfg["control"]["B"]).fit(s, va.y, va.valid, va.z, groups=groups)
+    d = ctl.to_dict()
+    d.update(run=a.run, calibrator=a.calibrator, n_frames=va.n,
+             n_blocks=None if groups is None else int(len(np.unique(groups))))
+    p = io.out_path(cfg, "thresholds", f"{a.run}_{a.calibrator}_{a.rule}_{ctl.unit}_{a.alpha:g}.json")
+    io.write_json(p, d)
+    print(d)
+    print("saved", p)
+
+
+# --------------------------------------------------------------------------- data and networks
+def cmd_download(a):
+    from missctl.data import boreas
+    boreas.download(a)
+
+
+def cmd_prepare(a):
+    from missctl.data import boreas
+    if a.resplit:
+        boreas.resplit(a)
+    else:
+        boreas.prepare(a)
+    if a.preview:
+        boreas.preview(a.out, a.preview, os.path.join(a.out, "preview.png"))
+
+
+def cmd_fake(a):
+    from missctl.data import boreas
+    boreas.make_fake(a.out, a.frames, a.sequences)
+
+
+def cmd_train(a):
+    from missctl.model import train
+    train.train(a)
+
+
+# --------------------------------------------------------------------------- checks
+def cmd_test(a):
+    import runpy
+    runpy.run_path(os.path.join(HERE, "tests", "test_core.py"), run_name="__main__")
+
+
+def cmd_demo(a):
+    from missctl.data import synthetic
+    root = "outputs_demo"
+    shutil.rmtree(root, ignore_errors=True)
+    log("demo: writing synthetic data (numbers are meaningless)")
+    synthetic.make(os.path.join(root, "data"), runs=("seed2026", "seed2027"))
+    cfg = io.load_config(a.config)
+    cfg = io.override(cfg, [f"data.root={root}/data", f"output.dir={root}/out", "data.runs=[seed2026, seed2027]",
+                            "control.repeats=40", "control.n_levels=120", "control.alpha_rel=[8, 16, 32]",
+                            "control.alpha_hole=[0.1]", "planning.repeats=40", "planning.max_frames=60",
+                            "planning.frames_per_chunk=30", "planning.alpha_c=[0.1]", "report.main_m=16",
+                            "planning.calibrators=[uncalibrated, llc, rac]"] + (a.set or []))
+    cfg["calibrators"] = [c for c in cfg["calibrators"] if c["name"] != "rac20"]
+    cfg["report"]["control_table"] = [c for c in cfg["report"]["control_table"] if c != "rac20"]
+    runs = cfg["data"]["runs"]
+    for f in (step_calibrate, step_control, step_plan, step_report):
+        f(cfg, runs, False)
+    log(f"DEMO_OK  -> {root}/out")
+
+
+# --------------------------------------------------------------------------- command line
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    def exp(p, default_cfg="configs/radial.yaml"):
+        p.add_argument("--config", default=os.path.join(HERE, default_cfg))
+        p.add_argument("--runs", nargs="+")
+        p.add_argument("--set", nargs="+", help="override config values, e.g. control.repeats=50")
+        return p
+
+    for name, hlp in (("calibrate", "fit calibrators; P_M, P_FA, Brier, NLL, ECE at gamma_0"),
+                      ("control", "threshold rules under repeated calibration/test splits"),
+                      ("plan", "planning episodes and collision-rate control"),
+                      ("report", "paired tests, data of every figure and table of one dataset"),
+                      ("all", "calibrate, control, plan and report")):
+        p = exp(sub.add_parser(name, help=hlp))
+        p.add_argument("--force", action="store_true", help="recompute even if outputs exist")
+        p.set_defaults(fn=cmd_steps)
+    exp(sub.add_parser("status", help="what has been computed")).set_defaults(fn=cmd_status)
+
+    p = exp(sub.add_parser("check", help="guarantee per protocol and rule (realised P_M / alpha)"))
+    p.add_argument("--out", help="output folder (default: output.dir of the config)")
+    p.add_argument("--m", type=float, help="only this target multiple")
+    p.set_defaults(fn=cmd_check)
+
+    p = exp(sub.add_parser("shift", help="shift ratio test/validation at gamma_0, overall and per range bin"))
+    p.add_argument("--csv"), p.add_argument("--tex"), p.add_argument("--tag", default="B")
+    p.set_defaults(fn=cmd_shift)
+
+    p = sub.add_parser("paper", help="cross-dataset tables, figures and numbers of the manuscript")
+    p.add_argument("--config", default=os.path.join(HERE, "configs", "paper.yaml"))
+    p.add_argument("--simulate", action="store_true", help="rerun the block simulation (Fig. 2, a few minutes)")
+    p.set_defaults(fn=cmd_paper)
+
+    p = exp(sub.add_parser("threshold", help="fit a deployable constant-miss-rate threshold"))
+    p.add_argument("--run", required=True), p.add_argument("--calibrator", default="uncalibrated")
+    p.add_argument("--alpha", type=float, required=True)
+    p.add_argument("--rule", default="one", choices=["one", "bin", "clutter"])
+    p.add_argument("--block", action="store_true", help="block-level rule (blocks from data.sequence_regex)")
+    p.set_defaults(fn=cmd_threshold)
+
+    p = sub.add_parser("download-boreas", help="download radar, lidar, calib and poses of Boreas sequences")
+    p.add_argument("--list", action="store_true"), p.add_argument("--root", default="boreas")
+    p.add_argument("--sequences", nargs="*", default=[]), p.add_argument("--stride", type=int, default=2)
+    p.add_argument("--max_scans", type=int), p.add_argument("--dry_run", action="store_true")
+    p.add_argument("--workers", type=int, default=1, help="parallel download threads")
+    p.set_defaults(fn=cmd_download)
+
+    p = sub.add_parser("prepare-boreas", help="radar grids + lidar free-space labels + split")
+    p.add_argument("--root", required=True), p.add_argument("--sequences", nargs="*")
+    p.add_argument("--out", default="data_boreas")
+    p.add_argument("--H", type=int, default=128), p.add_argument("--W", type=int, default=224)
+    p.add_argument("--r_max", type=float, default=50.0), p.add_argument("--theta_max", type=float, default=50.0)
+    p.add_argument("--range_res", type=float, default=None, help="Navtech range bin (m); default: from the recording date of each drive (0.0596 before 2021-09-21, 0.04381 after)")
+    p.add_argument("--heading_deg", type=float, default=0.0), p.add_argument("--flip", action="store_true")
+    p.add_argument("--ego_radius", type=float, default=3.0), p.add_argument("--max_dt", type=float, default=0.06)
+    p.add_argument("--stride", type=int, default=1), p.add_argument("--chunk", type=int, default=40)
+    p.add_argument("--ground_h", type=float, default=0.25), p.add_argument("--obst_h_min", type=float, default=0.35)
+    p.add_argument("--obst_h_max", type=float, default=2.5), p.add_argument("--min_pts", type=int, default=2)
+    p.add_argument("--smooth_cols", type=int, default=2), p.add_argument("--split", default="0.6,0.2,0.2")
+    p.add_argument("--split_mode", choices=["stratified", "by_sequence", "random_blocks"], default="stratified")
+    p.add_argument("--seed", type=int, default=2026), p.add_argument("--max_frames", type=int)
+    p.add_argument("--resplit", action="store_true", help="keep the grids, redo split.json only")
+    p.add_argument("--preview", type=int, nargs="*", help="frame indices for preview.png")
+    p.set_defaults(fn=cmd_prepare)
+
+    p = sub.add_parser("fake-boreas", help="tiny fake Boreas folder for tests")
+    p.add_argument("--out", required=True), p.add_argument("--frames", type=int, default=120)
+    p.add_argument("--sequences", type=int, default=2)
+    p.set_defaults(fn=cmd_fake)
+
+    p = sub.add_parser("train", help="train occupancy networks and export logits")
+    p.add_argument("--data", required=True), p.add_argument("--out")
+    p.add_argument("--seeds", type=int, nargs="+", default=[2026, 2027, 2028, 2029, 2030])
+    p.add_argument("--model", choices=["unet", "logreg"], default="unet")
+    p.add_argument("--epochs", type=int, default=20), p.add_argument("--batch", type=int, default=4)
+    p.add_argument("--base", type=int, default=24), p.add_argument("--lr", type=float, default=5e-4)
+    p.add_argument("--pos_weight", type=float, default=1.0), p.add_argument("--dice", type=float, default=0.6)
+    p.add_argument("--cpu", action="store_true"), p.add_argument("--threads", type=int, default=0)
+    p.add_argument("--logreg_iters", type=int, default=300)
+    p.set_defaults(fn=cmd_train)
+
+    sub.add_parser("test", help="unit tests").set_defaults(fn=cmd_test)
+    p = exp(sub.add_parser("demo", help="synthetic data through the whole pipeline (~3 min)"))
+    p.set_defaults(fn=cmd_demo)
+
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

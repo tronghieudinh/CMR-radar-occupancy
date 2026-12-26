@@ -1,0 +1,264 @@
+- name: lat_mask_med
+  where:
+    component: mask
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_mask_p95
+  where:
+    component: mask
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_mask_p99
+  where:
+    component: mask
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_trigger_med
+  where:
+    component: trigger
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_trigger_p95
+  where:
+    component: trigger
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_trigger_p99
+  where:
+    component: trigger
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_label_weights_med
+  where:
+    component: label_weights
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_label_weights_p95
+  where:
+    component: label_weights
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_label_weights_p99
+  where:
+    component: label_weights
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_queue_step_med
+  where:
+    component: queue_step
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_queue_step_p95
+  where:
+    component: queue_step
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_queue_step_p99
+  where:
+    component: queue_step
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_projection_med
+  where:
+    component: projection
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_projection_p95
+  where:
+    component: projection
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_projection_p99
+  where:
+    component: projection
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_astar_med
+  where:
+    component: astar
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_astar_p95
+  where:
+    component: astar
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_astar_p99
+  where:
+    component: astar
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_lattice_med
+  where:
+    component: lattice
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_lattice_p95
+  where:
+    component: lattice
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_lattice_p99
+  where:
+    component: lattice
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_added_core_med
+  where:
+    component: added_core
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_added_core_p95
+  where:
+    component: added_core
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_added_core_p99
+  where:
+    component: added_core
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_added_all_med
+  where:
+    component: added_all
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_added_all_p95
+  where:
+    component: added_all
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_added_all_p99
+  where:
+    component: added_all
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_unet_cpu_1thread_med
+  where:
+    component: unet_cpu_1thread
+  column: median_ms
+  agg: mean
+  fmt: '{:.1f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_unet_cpu_1thread_p95
+  where:
+    component: unet_cpu_1thread
+  column: p95_ms
+  agg: mean
+  fmt: '{:.1f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_unet_cpu_1thread_p99
+  where:
+    component: unet_cpu_1thread
+  column: p99_ms
+  agg: mean
+  fmt: '{:.1f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_unet_gpu_med
+  where:
+    component: unet_gpu
+  column: median_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_unet_gpu_p95
+  where:
+    component: unet_gpu
+  column: p95_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered
+- name: lat_unet_gpu_p99
+  where:
+    component: unet_gpu
+  column: p99_ms
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/latency_*_b21_summary.csv
+  stage: registered

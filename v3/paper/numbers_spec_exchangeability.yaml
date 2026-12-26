@@ -1,0 +1,224 @@
+- name: ex_rv3a_icc
+  where:
+    set: radial_v3a_rec_a08
+  column: icc1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv3a_rho
+  where:
+    set: radial_v3a_rec_a08
+  column: spearman_time
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv3a_p
+  where:
+    set: radial_v3a_rec_a08
+  column: p_permutation
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv3a_w
+  where:
+    set: radial_v3a_rec_a08
+  column: kendall_w
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv3a_min
+  where:
+    set: radial_v3a_rec_a08
+  column: min_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv3a_max
+  where:
+    set: radial_v3a_rec_a08
+  column: max_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv3a_n
+  where:
+    set: radial_v3a_rec_a08
+  column: n_units
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_icc
+  where:
+    set: radial_v1_rec_a08
+  column: icc1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_rho
+  where:
+    set: radial_v1_rec_a08
+  column: spearman_time
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_p
+  where:
+    set: radial_v1_rec_a08
+  column: p_permutation
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_w
+  where:
+    set: radial_v1_rec_a08
+  column: kendall_w
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_min
+  where:
+    set: radial_v1_rec_a08
+  column: min_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_max
+  where:
+    set: radial_v1_rec_a08
+  column: max_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a8_n
+  where:
+    set: radial_v1_rec_a08
+  column: n_units
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_icc
+  where:
+    set: radial_v1_rec_a10
+  column: icc1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_rho
+  where:
+    set: radial_v1_rec_a10
+  column: spearman_time
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_p
+  where:
+    set: radial_v1_rec_a10
+  column: p_permutation
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_w
+  where:
+    set: radial_v1_rec_a10
+  column: kendall_w
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_min
+  where:
+    set: radial_v1_rec_a10
+  column: min_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_max
+  where:
+    set: radial_v1_rec_a10
+  column: max_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_rv1a10_n
+  where:
+    set: radial_v1_rec_a10
+  column: n_units
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_icc
+  where:
+    set: boreas_drive_a08
+  column: icc1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_rho
+  where:
+    set: boreas_drive_a08
+  column: spearman_time
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_p
+  where:
+    set: boreas_drive_a08
+  column: p_permutation
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_w
+  where:
+    set: boreas_drive_a08
+  column: kendall_w
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_min
+  where:
+    set: boreas_drive_a08
+  column: min_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_max
+  where:
+    set: boreas_drive_a08
+  column: max_unit
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered
+- name: ex_bor_n
+  where:
+    set: boreas_drive_a08
+  column: n_units
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/addenda/exchangeability_*_b23_summary.csv
+  stage: registered

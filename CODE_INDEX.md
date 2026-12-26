@@ -1,0 +1,84 @@
+# Code index
+
+Every Python file with the first line of its description; inputs and outputs are in the file header.
+
+- `Code/radar_missctl/main.py`: radar_missctl - constant-miss-rate thresholds for radar occupancy grids (single entry point).
+- `Code/radar_missctl/missctl/__init__.py`: Constant-miss-rate thresholding for radar occupancy grids.
+- `Code/radar_missctl/missctl/core/__init__.py`: Detection quantities, threshold rules, calibrators and validity tools (Sections III-IV).
+- `Code/radar_missctl/missctl/core/calibrators.py`: Post-hoc calibrators: logit z -> occupancy score s in [0, 1].
+- `Code/radar_missctl/missctl/core/detection.py`: Cell-level detection quantities of a radar occupancy grid (Section III of the paper).
+- `Code/radar_missctl/missctl/core/threshold.py`: Constant-miss-rate threshold (Section IV of the paper).
+- `Code/radar_missctl/missctl/core/validity.py`: Validity of the guarantee (Section IV-E/F of the paper).
+- `Code/radar_missctl/missctl/data/__init__.py`: Data access, Boreas conversion, grids and synthetic data.
+- `Code/radar_missctl/missctl/data/boreas.py`: Boreas dataset: download (open AWS bucket, no account), conversion to radar grids with lidar free-space labels,
+- `Code/radar_missctl/missctl/data/grid.py`: Polar range-azimuth grid and lidar free-space labels.
+- `Code/radar_missctl/missctl/data/io.py`: Data access, configuration and small file helpers.
+- `Code/radar_missctl/missctl/data/leave_drive_out.py`: Make leave-one-drive-out versions of a converted Boreas folder.
+- `Code/radar_missctl/missctl/data/radial_fft_cache.py`: Float16 cache of the normalised RADIal range-Doppler spectra, for fast training from an SSD.
+- `Code/radar_missctl/missctl/data/radial_range_azimuth.py`: Range-azimuth input maps for RADIal, computed from the range-Doppler spectra (input of the second network family).
+- `Code/radar_missctl/missctl/data/radial_range_azimuth_build.py`: Build the range-azimuth input of every RADIal frame once and store it on disk (input of the second network family).
+- `Code/radar_missctl/missctl/data/radial_range_azimuth_link.py`: Lay out the stored range-azimuth inputs as a training folder that missctl.model.train (main.py train) reads.
+- `Code/radar_missctl/missctl/data/radial_sessions.py`: Sensitivity split of RADIal by driving session: recordings that touch in time stay together.
+- `Code/radar_missctl/missctl/data/radial_split.py`: Split the prepared RADIal frames by recording sequence, so that no recording contributes to two splits.
+- `Code/radar_missctl/missctl/data/radial_valeo.py`: Occupancy labels of RADIal on the grid of the FFT-RadNet benchmark, and recording-disjoint splits.
+- `Code/radar_missctl/missctl/model/__init__.py`: Occupancy networks (training and export of logits).
+- `Code/radar_missctl/missctl/model/export_new_data.py`: Run already-trained occupancy U-Nets on newly converted drives and export their logits, one folder per drive.
+- `Code/radar_missctl/missctl/model/train.py`: Occupancy networks for the prepared grids and export of their logits in the layout read by the pipeline:
+- `Code/radar_missctl/missctl/model/train_fftradnet.py`: Train FFT-RadNet (free-space branch) on RADIal and export logits in the layout read by the pipeline.
+- `Code/radar_missctl/missctl/model/valeo_fftradnet.py`: Build the free-space (segmentation) branch of FFT-RadNet from a local checkout of the authors' repository.
+- `v3/paper/gen_ablation_spec.py`: Write numbers_spec_ablation*.yaml: the macro entries of Table IV (ablation V0 to V4 on RADIal, 0-50 m).
+- `v3/paper/gen_addendum_spec.py`: Write numbers_spec_addendum.yaml: macro entries of the post-hoc blind-zone table of the supplement.
+- `v3/paper/gen_boreas_spec.py`: Write numbers_spec_boreas.yaml: the macro entries of Table "Boreas leave-one-drive-out" (realized PM/alpha and PFA by unit).
+- `v3/paper/gen_clearance_spec.py`: Write numbers_spec_clearance.yaml: macro entries of the swept-cell and clearance tables (addendum B24, results in B26).
+- `v3/paper/gen_exchangeability_spec.py`: Write numbers_spec_exchangeability.yaml: macro entries of the unit diagnostics (addendum B23, results in B25).
+- `v3/paper/gen_latency_spec.py`: Write numbers_spec_latency.yaml: macro entries of the runtime table (addendum B21, results in B22).
+- `v3/paper/gen_offline_spec.py`: Write numbers_spec_offline.yaml: the macro entries of Table III (realized PM/alpha and PFA by rule and unit tier).
+- `v3/paper/gen_plan_spec.py`: Write numbers_spec_plan*.yaml: the macro entries of Table VI (planning outcomes on RADIal, A*, corridor starting at 9 m).
+- `v3/paper/gen_shift_spec.py`: Write numbers_spec_shift*.yaml: the macro entries of Table V (weather drives: policies of Section IV, alpha = 0.08).
+- `v3/paper/gen_sim_spec.py`: Write numbers_spec_sim.yaml: macro entries for the Monte Carlo statement of the supplement (Theorem 2 check).
+- `v3/paper/gen_supp_spec.py`: Write numbers_spec_supp.yaml: macro entries of the supplement tables (full range and validation sweeps).
+- `v3/paper/make_figures.py`: Build the figures of the manuscript from result CSV files.
+- `v3/paper/make_numbers.py`: Build tables/numbers_*.tex: LaTeX macros with the numbers of the paper, read from the result CSV files.
+- `v3/paper/text_numbers.py`: Compute the derived numbers quoted in the prose of the manuscript from the registered result files.
+- `v3/pipeline/audit/acf_by_recording.py`: Autocorrelation of the per-frame miss loss on the validation part (TN3 part B).
+- `v3/pipeline/audit/audit_logits.py`: Audit stored logits (format: <run>/{val,test}_{logits,labels}.npy + frame_ids_*.txt).
+- `v3/pipeline/audit/clearance_swept_check.py`: Clearance and swept-cell check of the corridor guarantee on RADIal (addendum B24).
+- `v3/pipeline/audit/exchangeability_diagnostics.py`: Diagnostics of the units used for calibration: how much they differ, whether the loss drifts with recording time, and whether
+- `v3/pipeline/audit/export_figure_frame.py`: Export one RADIal test frame with every mask and the corridor path, for the qualitative figure (addendum B19).
+- `v3/pipeline/audit/measure_latency.py`: Per-frame latency of the components that the method adds to a radar occupancy network (addendum B21).
+- `v3/pipeline/boreas_extra/boreas_extra_lib.py`: Small helpers for the Boreas extra-drive pipeline (verification, inventory, camera samples).
+- `v3/pipeline/boreas_extra/chain_ready.py`: Tell the cron watcher whether the extra-Boreas chain has work to do now.
+- `v3/pipeline/boreas_extra/check_lodo_new_exports.py`: Integrity check of the leave-one-drive-out exports on the extra drives.
+- `v3/pipeline/boreas_extra/compare_logit_exports.py`: Compare two exports of the same logits (for example CPU versus GPU) file by file.
+- `v3/pipeline/boreas_extra/fetch_boreas_camera_samples.py`: Download a few camera frames per Boreas sequence to judge the weather by eye.
+- `v3/pipeline/boreas_extra/inventory_boreas_extra.py`: Per-drive inventory of the converted extra Boreas drives.
+- `v3/pipeline/boreas_extra/verify_boreas_extra_download.py`: Check that every extra Boreas sequence was downloaded completely.
+- `v3/pipeline/sa_cmr/addendum_blind_zone.py`: Post-hoc analysis after the freeze: realized P_M and P_FA on RADIal test with the camera blind zone left out.
+- `v3/pipeline/sa_cmr/addendum_boreas_cluster_ablation.py`: Cluster-weight ablation of the safe loss on Boreas (addendum B15): kappa and c_min around the registered centre (0.5, 2).
+- `v3/pipeline/sa_cmr/addendum_boreas_unseen10.py`: Boreas drive rule calibrated on the ten clear extra drives that the networks never saw (addendum B14).
+- `v3/pipeline/sa_cmr/addendum_gate_off.py`: Post-hoc analysis: the online rule on the weather drives with the sensor-health gate switched off (prediction P4.4).
+- `v3/pipeline/sa_cmr/addendum_lastepoch_val_loss.py`: Validation loss of the exported last-epoch logits against the exported selected-checkpoint logits (addendum B9, prediction L1).
+- `v3/pipeline/sa_cmr/addendum_p54.py`: Post-hoc analysis: the collision probability against the probability of the reachability event (prediction P5.4).
+- `v3/pipeline/sa_cmr/addendum_unit_bootstrap.py`: Per-recording losses of the registered RADIal unit rules and their two-level bootstrap intervals (addendum B12).
+- `v3/pipeline/sa_cmr/baseline_lts.py`: Temperature-type baselines (G1, TN1): range-conditioned temperature scaling and local temperature scaling (LTS).
+- `v3/pipeline/sa_cmr/baseline_os_cfar.py`: Logit-domain 2D ordered-statistic CFAR baseline (G1, TN1) for the RADIal validation split.
+- `v3/pipeline/sa_cmr/baselines_g1_g2.py`: Baseline groups G1 and G2 for TN2 on the RADIal validation split (same resampling, grid and metrics as the V0-V4 driver).
+- `v3/pipeline/sa_cmr/corridor_tn5.py`: TN5 helpers: threshold crossing of the reachability loss by bisection, and mask-respecting planners.
+- `v3/pipeline/sa_cmr/edge_clusters.py`: Edge-cluster statistics of a label grid: how many 8-connected clusters the front-edge cells form per frame.
+- `v3/pipeline/sa_cmr/g3_boreas.py`: Baseline group G3 (shift adaptation) on Boreas sequences, driven from stored logits.
+- `v3/pipeline/sa_cmr/g4_planning.py`: Baseline group G4 (planning) on the Cartesian 0.5 m grid, from stored RADIal or Boreas logits (validation resampling).
+- `v3/pipeline/sa_cmr/make_freeze_manifest.py`: Write the freeze manifest: SHA-256 of every file that defines the registered measurement.
+- `v3/pipeline/sa_cmr/prepare_last_epoch_runs.py`: Prepare run folders whose exported checkpoint is the last-epoch state instead of the best-validation state.
+- `v3/pipeline/sa_cmr/registered_boreas.py`: Registered evaluation on Boreas, offline part (TN3 with drives as units): leave-one-drive-out calibration on 24 clear drives.
+- `v3/pipeline/sa_cmr/registered_boreas_tn4.py`: Registered evaluation on Boreas, online part (TN4): policies of Section IV on the weather drives.
+- `v3/pipeline/sa_cmr/registered_boreas_tn5.py`: Registered evaluation on Boreas, planning part (TN5): corridor losses with drives as units, leave-one-drive-out networks.
+- `v3/pipeline/sa_cmr/registered_radial.py`: Registered evaluation on RADIal: calibrate on the whole validation split, evaluate once on the locked test split.
+- `v3/pipeline/sa_cmr/registered_radial_nearzone.py`: Secondary registered analysis on RADIal: calibrate and evaluate with the zone close to the vehicle left out.
+- `v3/pipeline/sa_cmr/registered_radial_range_splits.py`: Registered RADIal evaluations for the supplement: the full 0-103 m range and the four alternative recording splits.
+- `v3/pipeline/sa_cmr/registered_radial_tn3_tn5.py`: Registered evaluation on RADIal, TN3 (units and the realised risk) and TN5 (corridor planning): calibrate on val, evaluate on test.
+- `v3/pipeline/sa_cmr/sa_cmr_pipeline.py`: Glue between stored logits and the calibration core: vehicle points to grid cells, unit assembly, candidate grids, online loop.
+- `v3/pipeline/sa_cmr/sa_cmr_stats.py`: Statistics of the SA-CMR experiments: two-level cluster bootstrap, paired permutation test, Holm by family.
+- `v3/pipeline/sa_cmr/sim_tn3_mixing.py`: TN3 part A: Monte Carlo check of the gapped sub-block bound E[L_{n+1}] <= alpha + 4(n-R)/(n+1) beta(g).
+- `v3/pipeline/sa_cmr/sim_tn4_aci.py`: TN4 simulation: unclipped delayed counterfactual ACI on synthetic sequences (bound of Theorem 3).
+- `v3/pipeline/sa_cmr/tn1_tn2_radial_val.py`: TN1 and TN2 driver on the RADIal validation split (validation only; the test split stays locked).
+- `v3/plan/sa_cmr_core.py`: Calibration core of the safety-aware conformal miss-rate control (SA-CMR): losses, thresholds, online control, planning loss.

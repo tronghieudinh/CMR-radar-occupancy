@@ -1,0 +1,125 @@
+# config_prereg.yaml — fixed on validation before the evaluation on the test split
+seed: 2026
+
+radial:
+  roi_r_max_m: 50.0          # Main standard ROI 0-50 m (compare with the full 103 m)
+  full_r_max_m: 103.0
+  r0_m: 25.0                 # Range weight decay exp(-r / r0)
+  k_edge: 2                  # Number of front cells along each azimuth ray
+  mu_edge: 0.5               # Convex weight between the whole region and the front edge
+  beta_cluster: 0.5          # 8-neighbor cluster normalization (ablation: 0.0, 0.5, 1.0)
+  c_min: 2                   # Drop isolated single-cell front clusters (speckle noise)
+  veh_window: 5              # 5x5 window around the vehicle center
+  # Option C (fixed 2026-12-24): two calibration tiers; tier 2 has one MAIN and one SENSITIVITY configuration.
+  # Tier 1 (main, with guarantee): unit = recording (n=18 on val) -> alpha >= 1/19 = 0.0526.
+  # Tier 2 (practical, NOT a guarantee): sub-blocks with a buffer. g is chosen by the pre-registered ACF rule:
+  #   the smallest g such that the within-recording ACF (recording means removed), averaged over the 10 RADIal networks on val,
+  #   is <= 0.10 at both alpha 0.04 and 0.08 -> g = 15 (0.09 and 0.10; measured 2026-12-24). Main configuration = g 15.
+  # Sensitivity configuration g = 10 (ACF 0.16-0.18) keeps alpha = 0.02 feasible; full report in the supplement, Holm computed separately for each g.
+  # alpha = 0.01 is dropped: infeasible in every configuration (needs 99 units).
+  alpha_safe_abs_record: [0.06, 0.08, 0.10]   # tier 1
+  alpha_veh_abs:  [0.10, 0.15, 0.20]
+  unit_level: record         # main tier; "subblock" for tier 2
+  subblock_primary:          # tier 2, main configuration (every main table of tier 2)
+    length_frames: 20
+    gap_frames: 15
+    max_per_rec: null        # no limit on the number of blocks per recording
+    drop_short: true         # drop blocks shorter than length_frames (keeps the equal-length assumption)
+    alpha_safe_abs: [0.03, 0.04]
+    expected_units_val: 46   # check: number of full-length blocks on the 18 val recordings (alpha >= 0.0213)
+  subblock_sensitivity:      # tier 2, sensitivity analysis (supplement)
+    length_frames: 20
+    gap_frames: 10
+    max_per_rec: null
+    drop_short: true
+    alpha_safe_abs: [0.02, 0.03, 0.04]
+    expected_units_val: 53   # alpha >= 0.0185; alpha = 0.02 exists only here, thin margin (needs 49)
+  robustness_rule: "the conclusion is the same at g=15 and g=10 -> 'robust to g'; different -> 'sensitive to g', not promoted to a main conclusion"
+
+boreas:
+  # The prepared Boreas grid is an ARC of +-50 degrees (128x224, theta_max_deg 50), not a 360-degree ring: no need to wrap columns 0 and A-1.
+  # Boreas tier-1 feasibility (unit = drive): see DESIGN_TN1_TN6.md section 20 (calibration pool of 10 + 15 = 25 nominal drives).
+  roi_r_max_m: 50.0
+  r0_m: 25.0
+  k_edge: 2
+  mu_edge: 0.5
+  beta_cluster: 0.5
+  c_min: 2
+  alpha_safe_abs: [0.04, 0.08, 0.12]
+  block_length: 40
+  aci_mode1:
+    eta_safe: 0.02
+    eta_veh: 0.02
+    delays: [0, 1, 10, 40]   # 0 to 20 seconds at 2 Hz
+    grid_size: 400           # Candidate grid Gamma, fixed offline
+    health_gate_near_m: 15.0 # Lidar health gate (threshold learned only on train!)
+    health_gate_q_low: 0.005 # Low and high quantile thresholds of the share of occupied near cells
+    health_gate_q_high: 0.995
+  shift_mode2:
+    # rho_safe is NO LONGER a value taken from the rain drives (2.2 was chosen after seeing the shift ratio 2.19 measured on test data:
+    # leakage). A fixed grid is registered in advance and every value is reported; 2.19 is recorded only as a diagnostic AFTER the experiment.
+    rho_safe_grid: [1.5, 2.0, 2.5, 3.0]
+    delta_trig: 0.05         # Nominal false-alarm level on validation
+    trigger_cross_fit: true  # tau_D from the distance to a model fitted on the other 9/10 of the blocks (10 contiguous parts), not in-sample
+    k_hold: 40               # Hysteresis hold time (frames); frac_fallback (duty cycle) is reported next to it
+  report_columns: [deg_rate, max_deg_run]  # % of frames with gamma = -inf and the longest consecutive run (Table IV)
+  registered_offline:   # TN3 on Boreas, registered protocol (registered_boreas.py); the authors chose the full LODO on 2026-12-24
+    protocol: leave_one_drive_out_24_units   # the network leaves out drive j; calibrate on the other 9 old drives (val blocks) + 15 new nominal drives (logits of that same network); evaluate on drive j
+    frame_stride_cal: 4    # every 4th frame for the loss curves of calibration frames (frames 0.5 s apart are strongly correlated); the evaluation drive uses all frames
+    block_frames: 40       # blocks of 40 original frames = 40 // stride kept frames
+    seeds: [2026, 2027, 2028, 2029, 2030]
+  registered_tn5:       # TN5 on Boreas, registered protocol (registered_boreas_tn5.py): the same LODO with n = 24 as TN3
+    frame_stride_cal: 20  # every 20th frame of the calibration drive (planning at every threshold costs about 0.8 core-seconds per frame)
+    frame_stride_eval: 10 # every 10th frame of the evaluation drive
+    planners: [astar]     # main planner; lattice is optional
+    scene: {x0_m: 0.0, d_stop_m: 25.0, half_width_m: 3.0}   # 35 m and 6 m: sensitivity, run with --d_stop and --half
+  extra_drives:   # 24 drives downloaded 2026-12-24; roles fixed before any result
+    weather_criterion: "snow or ice on the road, snow or rain falling, wet lens, or a secondary source that records snow cover; patchy snow on the verge or grass does not count"
+    nominal_pools:
+      primary_25: "10 old drives + nominal_pool_add (15 drives)"
+      sensitivity_20: "primary_25 minus remnant_snow_5; reported in parallel; the conclusion is the same at both -> 'robust to the calibration pool', different -> not promoted to a main conclusion"
+    remnant_snow_5: [2020-11-26-13-58, 2021-01-15-12-17, 2021-01-19-15-08, 2021-03-02-13-38, 2021-03-23-12-43]
+    nominal_pool_add: [2020-11-26-13-58, 2020-12-18-13-44, 2021-01-15-12-17, 2021-01-19-15-08, 2021-03-02-13-38, 2021-03-23-12-43,
+                       2021-03-30-14-23, 2021-04-13-14-49, 2021-04-20-14-11, 2021-07-27-14-43, 2021-10-05-15-35, 2021-10-15-12-35,
+                       2021-10-22-11-36, 2021-11-14-09-47, 2021-11-16-14-10]
+    weather_old: [2021-01-26-11-22, 2021-03-09-14-23, 2021-04-29-15-55, 2021-09-14-20-00, 2021-10-26-12-35, 2021-11-06-18-55, 2021-11-28-09-18,
+                  2021-06-29-18-53, 2021-06-29-20-43, 2021-07-20-17-33]   # 7 shift drives + 3 rain drives used before
+    weather_snow: [2020-12-04-14-00, 2021-01-26-10-59, 2021-02-09-12-55]
+    low_light: [2021-04-15-18-55, 2021-09-08-21-00]
+    manual_review: [2020-12-01-13-26, 2021-02-02-14-07, 2021-04-22-15-00, 2021-09-09-15-28]   # temporarily excluded from every group (authors' decision 2026-12-24)
+
+corridor_tn5:
+  res_m: 0.5
+  # RADIal: the label "occupied" = not annotated free; 0-6 m ahead is always occupied (camera blind zone near the vehicle, radar minimum
+  # range), so the corridor starts at x0 = 9 m (measured 2026-12-24: occupied-cell share 0.001 at 9-12 m, central lane).
+  radial:
+    x0_m: 9.0                # start of the corridor; start region = first 2 m
+    d_stop_m: [25.0, 35.0]   # length to the end of the corridor (independent of s, y); 25 m main
+    half_width_m: [3.0, 6.0] # half width; 3 m (one lane) main, 6 m sensitivity
+  boreas:
+    x0_m: 0.0                # lidar labels: only 0.9% of the start region is occupied
+    d_stop_m: [25.0, 35.0]
+    half_width_m: [3.0, 6.0]
+  start_box_m: [0.0, 2.0, -1.0, 1.0]  # [x_min, x_max, y_min, y_max] relative to x0
+  goal_band_depth_m: 2.0     # Goal band: the last 2 m of corridor K
+  d_min_list_m: [0.0, 1.0]
+  alpha_c_list: [0.05, 0.10, 0.20]
+  ltt_delta: 0.10
+
+baseline_os_cfar:            # G1, TN1 (registered 2026-12-24; code pipeline/sa_cmr/baseline_os_cfar.py)
+  guard_half: [2, 2]         # [range, azimuth] cells around the cell under test
+  ref_half: [6, 6]
+  quantile: 0.75             # order statistic k = ceil(p*m); window clipped at the edge, no wrap-around
+  dtype: float64
+  threshold_rule: crc_global # same CRC rule, units, and alpha as SA-CMR; compare P_FA, vehicle miss, cost
+
+baseline_temperature_lts:    # G1, TN1 (registered 2026-12-24; code pipeline/sa_cmr/baseline_lts.py, used by registered_radial.py)
+  range_bands_m: [[0, 15], [15, 50]]   # one temperature per band, fitted by the negative log-likelihood on the calibration frames
+  temperature_grid: [0.2, 8.0, 61]     # log-spaced search
+  lts_network: {channels: 8, input: [logit, local mean of logit, local mean of abs logit, range], epochs: 6, learning_rate: 0.005, batch_frames: 8, optimizer: AdamW, seed: 2026}
+  threshold_rule: crc_global           # CRC on the score z / T(x), same units and alpha as SA-CMR
+  fit_data: all validation frames      # registered evaluation; the pilots fitted on the calibration recordings of each split
+
+stats:
+  n_bootstrap: 2000          # Two-level cluster bootstrap, percentile interval (BCa dropped 2026-12-24, see sa_cmr_stats.py)
+  n_perm: 10000              # Paired permutation test at the unit level

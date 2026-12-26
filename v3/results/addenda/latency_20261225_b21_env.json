@@ -1,0 +1,19 @@
+{
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "cpu_count": 20,
+ "load": [
+  1.34375,
+  1.1103515625,
+  3.341796875
+ ],
+ "time": "2026-12-25 23:47:30",
+ "cpu_model": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA RTX A4000",
+ "gpu_busy": "0 %",
+ "frames": 200,
+ "warmup": 20,
+ "run": "PROJECT/radial_runs_balanced_fp32/seed2026"
+}

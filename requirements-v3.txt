@@ -1,0 +1,8 @@
+# Versions used for the registered run and the tests (Python 3.12). PyTorch is needed only for the learned baselines (LTS), the tests of
+# their drivers, and the network training; matplotlib only for the figures.
+numpy==2.5.5
+scipy==1.18.1
+PyYAML==6.0.1
+pytest==9.2.0
+matplotlib==3.6.3
+torch==2.16.0

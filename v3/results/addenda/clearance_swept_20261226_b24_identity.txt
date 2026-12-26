@@ -1,0 +1,70 @@
+PROJECT/radial_runs_balanced_fp32/seed2026 astar global_H k=7 found 0.375527 vs 0.375527; F&C 0.006028 vs 0.006028
+PROJECT/radial_runs_balanced_fp32/seed2026 astar corridor_K k=8 found 0.417722 vs 0.417722; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_fp32/seed2026 astar corridor_KG k=13 found 0.587703 vs 0.587703; F&C 0.016878 vs 0.016878
+PROJECT/radial_runs_balanced_fp32/seed2026 lattice global_H k=8 found 0.418324 vs 0.418324; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_fp32/seed2026 lattice corridor_K k=8 found 0.418324 vs 0.418324; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_fp32/seed2026 lattice corridor_KG k=14 found 0.625075 vs 0.625075; F&C 0.018083 vs 0.018083
+PROJECT/radial_runs_balanced_fp32/seed2026 recalibrated d_min 0: k=13 registered k=13; found 0.587703 vs 0.587703
+PROJECT/radial_runs_balanced_fp32/seed2027 astar global_H k=9 found 0.043400 vs 0.043400; F&C 0.000000 vs 0.000000
+PROJECT/radial_runs_balanced_fp32/seed2027 astar corridor_K k=14 found 0.183243 vs 0.183243; F&C 0.000603 vs 0.000603
+PROJECT/radial_runs_balanced_fp32/seed2027 astar corridor_KG k=19 found 0.426160 vs 0.426160; F&C 0.007233 vs 0.007233
+PROJECT/radial_runs_balanced_fp32/seed2027 lattice global_H k=11 found 0.087402 vs 0.087402; F&C 0.000000 vs 0.000000
+PROJECT/radial_runs_balanced_fp32/seed2027 lattice corridor_K k=14 found 0.188065 vs 0.188065; F&C 0.001206 vs 0.001206
+PROJECT/radial_runs_balanced_fp32/seed2027 lattice corridor_KG k=19 found 0.428571 vs 0.428571; F&C 0.007233 vs 0.007233
+PROJECT/radial_runs_balanced_fp32/seed2027 recalibrated d_min 0: k=19 registered k=19; found 0.426160 vs 0.426160
+PROJECT/radial_runs_balanced_fp32/seed2028 astar global_H k=5 found 0.238698 vs 0.238698; F&C 0.001808 vs 0.001808
+PROJECT/radial_runs_balanced_fp32/seed2028 astar corridor_K k=9 found 0.483424 vs 0.483424; F&C 0.011453 vs 0.011453
+PROJECT/radial_runs_balanced_fp32/seed2028 astar corridor_KG k=13 found 0.707052 vs 0.707052; F&C 0.021700 vs 0.021700
+PROJECT/radial_runs_balanced_fp32/seed2028 lattice global_H k=7 found 0.367691 vs 0.367691; F&C 0.005425 vs 0.005425
+PROJECT/radial_runs_balanced_fp32/seed2028 lattice corridor_K k=9 found 0.483424 vs 0.483424; F&C 0.011453 vs 0.011453
+PROJECT/radial_runs_balanced_fp32/seed2028 lattice corridor_KG k=13 found 0.709464 vs 0.709464; F&C 0.021700 vs 0.021700
+PROJECT/radial_runs_balanced_fp32/seed2028 recalibrated d_min 0: k=13 registered k=13; found 0.707052 vs 0.707052
+PROJECT/radial_runs_balanced_fp32/seed2029 astar global_H k=13 found 0.267631 vs 0.267631; F&C 0.004822 vs 0.004822
+PROJECT/radial_runs_balanced_fp32/seed2029 astar corridor_K k=17 found 0.493068 vs 0.493068; F&C 0.011453 vs 0.011453
+PROJECT/radial_runs_balanced_fp32/seed2029 astar corridor_KG k=19 found 0.589512 vs 0.589512; F&C 0.017480 vs 0.017480
+PROJECT/radial_runs_balanced_fp32/seed2029 lattice global_H k=14 found 0.323689 vs 0.323689; F&C 0.006631 vs 0.006631
+PROJECT/radial_runs_balanced_fp32/seed2029 lattice corridor_K k=17 found 0.493671 vs 0.493671; F&C 0.011453 vs 0.011453
+PROJECT/radial_runs_balanced_fp32/seed2029 lattice corridor_KG k=19 found 0.590115 vs 0.590115; F&C 0.017480 vs 0.017480
+PROJECT/radial_runs_balanced_fp32/seed2029 recalibrated d_min 0: k=19 registered k=19; found 0.589512 vs 0.589512
+PROJECT/radial_runs_balanced_fp32/seed2030 astar global_H k=4 found 0.075347 vs 0.075347; F&C 0.004822 vs 0.004822
+PROJECT/radial_runs_balanced_fp32/seed2030 astar corridor_K k=7 found 0.150090 vs 0.150090; F&C 0.010850 vs 0.010850
+PROJECT/radial_runs_balanced_fp32/seed2030 astar corridor_KG k=10 found 0.273056 vs 0.273056; F&C 0.018686 vs 0.018686
+PROJECT/radial_runs_balanced_fp32/seed2030 lattice global_H k=6 found 0.121760 vs 0.121760; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_fp32/seed2030 lattice corridor_K k=7 found 0.151899 vs 0.151899; F&C 0.010850 vs 0.010850
+PROJECT/radial_runs_balanced_fp32/seed2030 lattice corridor_KG k=10 found 0.274864 vs 0.274864; F&C 0.018686 vs 0.018686
+PROJECT/radial_runs_balanced_fp32/seed2030 recalibrated d_min 0: k=10 registered k=10; found 0.273056 vs 0.273056
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 astar global_H k=3 found 0.423749 vs 0.423749; F&C 0.001206 vs 0.001206
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 astar corridor_K k=12 found 0.696805 vs 0.696805; F&C 0.016878 vs 0.016878
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 astar corridor_KG k=14 found 0.742013 vs 0.742013; F&C 0.018686 vs 0.018686
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 lattice global_H k=8 found 0.590115 vs 0.590115; F&C 0.007836 vs 0.007836
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 lattice corridor_K k=12 found 0.696805 vs 0.696805; F&C 0.016878 vs 0.016878
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 lattice corridor_KG k=15 found 0.756480 vs 0.756480; F&C 0.021700 vs 0.021700
+PROJECT/radial_runs_balanced_unet_reversed/seed2026 recalibrated d_min 0: k=14 registered k=14; found 0.742013 vs 0.742013
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 astar global_H k=3 found 0.466546 vs 0.466546; F&C 0.001206 vs 0.001206
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 astar corridor_K k=9 found 0.647378 vs 0.647378; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 astar corridor_KG k=11 found 0.702833 vs 0.702833; F&C 0.010850 vs 0.010850
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 lattice global_H k=6 found 0.574442 vs 0.574442; F&C 0.006028 vs 0.006028
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 lattice corridor_K k=9 found 0.647981 vs 0.647981; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 lattice corridor_KG k=12 found 0.726944 vs 0.726944; F&C 0.012055 vs 0.012055
+PROJECT/radial_runs_balanced_unet_reversed/seed2027 recalibrated d_min 0: k=11 registered k=11; found 0.702833 vs 0.702833
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 astar global_H k=3 found 0.491260 vs 0.491260; F&C 0.003014 vs 0.003014
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 astar corridor_K k=9 found 0.659433 vs 0.659433; F&C 0.010247 vs 0.010247
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 astar corridor_KG k=10 found 0.682339 vs 0.682339; F&C 0.012658 vs 0.012658
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 lattice global_H k=6 found 0.573237 vs 0.573237; F&C 0.007233 vs 0.007233
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 lattice corridor_K k=9 found 0.659433 vs 0.659433; F&C 0.010247 vs 0.010247
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 lattice corridor_KG k=10 found 0.682339 vs 0.682339; F&C 0.012658 vs 0.012658
+PROJECT/radial_runs_balanced_unet_reversed/seed2028 recalibrated d_min 0: k=10 registered k=10; found 0.682339 vs 0.682339
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 astar global_H k=6 found 0.480410 vs 0.480410; F&C 0.004219 vs 0.004219
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 astar corridor_K k=12 found 0.678722 vs 0.678722; F&C 0.013261 vs 0.013261
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 astar corridor_KG k=14 found 0.733574 vs 0.733574; F&C 0.019289 vs 0.019289
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 lattice global_H k=9 found 0.593731 vs 0.593731; F&C 0.008439 vs 0.008439
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 lattice corridor_K k=12 found 0.679325 vs 0.679325; F&C 0.013261 vs 0.013261
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 lattice corridor_KG k=14 found 0.733574 vs 0.733574; F&C 0.019289 vs 0.019289
+PROJECT/radial_runs_balanced_unet_reversed/seed2029 recalibrated d_min 0: k=14 registered k=14; found 0.733574 vs 0.733574
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 astar global_H k=8 found 0.580470 vs 0.580470; F&C 0.006631 vs 0.006631
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 astar corridor_K k=11 found 0.677517 vs 0.677517; F&C 0.010850 vs 0.010850
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 astar corridor_KG k=14 found 0.757685 vs 0.757685; F&C 0.019289 vs 0.019289
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 lattice global_H k=10 found 0.647378 vs 0.647378; F&C 0.009644 vs 0.009644
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 lattice corridor_K k=12 found 0.710669 vs 0.710669; F&C 0.015069 vs 0.015069
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 lattice corridor_KG k=15 found 0.783605 vs 0.783605; F&C 0.023508 vs 0.023508
+PROJECT/radial_runs_balanced_unet_reversed/seed2030 recalibrated d_min 0: k=14 registered k=14; found 0.757685 vs 0.757685

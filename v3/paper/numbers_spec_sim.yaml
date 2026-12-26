@@ -1,0 +1,30 @@
+- name: mc_cells
+  where: {}
+  column: alpha
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/sim_20261224_022047/tn3_mixing.csv
+  stage: registered
+- name: mc_cells_ok
+  where:
+    check_excess_le_bound_plus_3se: 1
+  column: alpha
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/sim_20261224_022047/tn3_mixing.csv
+  stage: registered
+- name: mc_cells_informative
+  where:
+    informative_4beta_lt_alpha: 1
+  column: alpha
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/sim_20261224_022047/tn3_mixing.csv
+  stage: registered
+- name: mc_excess_max
+  where: {}
+  column: excess
+  agg: max
+  fmt: '{:.3f}'
+  csv: results/sim_20261224_022047/tn3_mixing.csv
+  stage: registered

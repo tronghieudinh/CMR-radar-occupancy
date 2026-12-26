@@ -1,0 +1,176 @@
+[
+ {
+  "file": "radial/frame_ids.txt",
+  "bytes": 280568,
+  "lines": 8252,
+  "sha256": "7882795889a847d16a6aaf6fc147e290e221a1a3743b55c59f6453892f80f47b"
+ },
+ {
+  "file": "radial/split_main.json",
+  "bytes": 48444,
+  "lines": 1,
+  "sha256": "dfcf33a2ad9c514293e830b7b234f659e6b915433c509e8886eff41734cc00bd"
+ },
+ {
+  "file": "radial/split3001.json",
+  "bytes": 48444,
+  "lines": 1,
+  "sha256": "95040ebaf4329fb12b2ea06bc898d4ef96a1834c6d5a0268e028a366ae345f7e"
+ },
+ {
+  "file": "radial/split3002.json",
+  "bytes": 48444,
+  "lines": 1,
+  "sha256": "e9876d6a1c3594bd1066940324530ff696401c41be193d184074a419db8005b8"
+ },
+ {
+  "file": "radial/split3003.json",
+  "bytes": 48444,
+  "lines": 1,
+  "sha256": "24ca3f6006c4eef54e75efd040bd5c041e79a918db1c755b179efeee072f3778"
+ },
+ {
+  "file": "radial/split3004.json",
+  "bytes": 48444,
+  "lines": 1,
+  "sha256": "4c832ff71789570c707930c81b00249d3f01e6634b7cbf5d6a7aec00a4edb661"
+ },
+ {
+  "file": "boreas/frame_ids_original_drives.txt",
+  "bytes": 939105,
+  "lines": 20869,
+  "sha256": "26da1b3dcf4c4ac0457a31a8547b61475afda1fafc0d4b24dbef67f58a19d25a"
+ },
+ {
+  "file": "boreas/split_stratified.json",
+  "bytes": 155716,
+  "lines": 1,
+  "sha256": "e6ec3500c74cbaea2c8666a82f3672115c11f8253242f124b145a2ae9889b6f4"
+ },
+ {
+  "file": "boreas/split_crossday.json",
+  "bytes": 155699,
+  "lines": 1,
+  "sha256": "e6528686ddf6bd81a4992c5b41cfd604e920b179ddfcadb6a69d2f6c6fc3220e"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-04-08-12-44.json",
+  "bytes": 110134,
+  "lines": 1,
+  "sha256": "9391929b55eab56f04c7282732ac6578531de4e0bfb036c8c3560d863dd0e147"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-05-06-13-19.json",
+  "bytes": 110700,
+  "lines": 1,
+  "sha256": "b528c40888cbd79e0df12d62a25e771e530227b888e83b3340de2b75b65182d2"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-05-13-16-11.json",
+  "bytes": 110700,
+  "lines": 1,
+  "sha256": "4b69a8fee1db6d17e39381a8732d8e901af8b2f36b1068d9a6bfdf1837ebb195"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-06-03-16-00.json",
+  "bytes": 110700,
+  "lines": 1,
+  "sha256": "fe82b53e71373aea8b098971dcef6ea865dd81378633cf6e7648a6d611fb08bd"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-06-17-17-52.json",
+  "bytes": 111060,
+  "lines": 1,
+  "sha256": "cd3adbeced1245474f58587414f03cae1343adc5f02f15d26d988929a9b94e76"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-08-05-13-34.json",
+  "bytes": 111140,
+  "lines": 1,
+  "sha256": "8e8a11fbf96a6ecd62fdd62e5128ceb205211aa76de1cb0f43e6d86dd06b2feb"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-09-02-11-42.json",
+  "bytes": 110860,
+  "lines": 1,
+  "sha256": "e418c587e55a6ae2a3dd3df306a4343ddf198cb8ddd09319bdf526f076ec083b"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-09-07-09-35.json",
+  "bytes": 110580,
+  "lines": 1,
+  "sha256": "f949686c24b8a136c6d2f9ceb098ee0358ff8d9a7a9da38ec7cfa6761bb0829a"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-11-02-11-16.json",
+  "bytes": 110860,
+  "lines": 1,
+  "sha256": "8bf20b542012e94f67e182e51ab74479286076de525bff6497ce98d94ca5b17b"
+ },
+ {
+  "file": "boreas/split_lodo_boreas-2021-11-23-14-27.json",
+  "bytes": 110860,
+  "lines": 1,
+  "sha256": "a5dfe1476474df734a31892d8a65993701d4cb85b52416b71fd8e87949ec94c1"
+ },
+ {
+  "file": "boreas/frame_ids_weather_drives.txt",
+  "bytes": 713025,
+  "lines": 15845,
+  "sha256": "28ee6725b00438f6ed3d0264ba259bdc146a55764502be940d73dfe81d09b28c"
+ },
+ {
+  "file": "boreas/split_weather_drives.json",
+  "bytes": 115427,
+  "lines": 1,
+  "sha256": "140955ca983557b4a63c02f2f8e9d1e0b455b41afb4dc792f4ff3ec73fadc697"
+ },
+ {
+  "file": "boreas/frame_ids_extra_batch1.txt",
+  "bytes": 548820,
+  "lines": 12196,
+  "sha256": "d8f4285f76099fb17ce26844288eec19c53502378310964e19795cc2be8f77af"
+ },
+ {
+  "file": "boreas/frame_ids_extra_batch2.txt",
+  "bytes": 593595,
+  "lines": 13191,
+  "sha256": "9f78136161317dc20f7db1ec846c98d195b14294bd14d79a40ea043580882d3f"
+ },
+ {
+  "file": "boreas/frame_ids_extra_batch3.txt",
+  "bytes": 569655,
+  "lines": 12659,
+  "sha256": "358f8b65c2fecb9069a67c5912b68675615995c68870449068b391fa1e5481cd"
+ },
+ {
+  "file": "boreas/frame_ids_extra_batch4.txt",
+  "bytes": 653940,
+  "lines": 14532,
+  "sha256": "462ebcd0906951ef4f664766dbb17b0314825e1cc72855b25775756119f417e6"
+ },
+ {
+  "file": "boreas/drives_extra_batch1.txt",
+  "bytes": 144,
+  "lines": 6,
+  "sha256": "9429f6bf2d2bae10c01ac889a7986241c90e62c61df074a65805d950502d5a24"
+ },
+ {
+  "file": "boreas/drives_extra_batch2.txt",
+  "bytes": 144,
+  "lines": 6,
+  "sha256": "e8b40ff9f6b832276c3f9ca6f5f6a5c7d647a30eb6ed04f0a6f35632860f59b3"
+ },
+ {
+  "file": "boreas/drives_extra_batch3.txt",
+  "bytes": 144,
+  "lines": 6,
+  "sha256": "65eaed4eea039a8c8566d0d9e47ec9403f316b74496fead34f76449cf8348854"
+ },
+ {
+  "file": "boreas/drives_extra_batch4.txt",
+  "bytes": 144,
+  "lines": 6,
+  "sha256": "942f8343685c0b658d5a99a6d166a9582a78a592958ce3f2be8382fffe602e80"
+ }
+]

@@ -1,0 +1,320 @@
+- name: bor_s20frame_a08_pm
+  where:
+    pool: sensitivity_20
+    variant: crc_frame
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20frame_a08_pfa
+  where:
+    pool: sensitivity_20
+    variant: crc_frame
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20frame_a12_pm
+  where:
+    pool: sensitivity_20
+    variant: crc_frame
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20frame_a12_pfa
+  where:
+    pool: sensitivity_20
+    variant: crc_frame
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a08_pm
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a08_pfa
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a12_pm
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a12_pfa
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_block_a08_pm
+  where:
+    pool: primary_25
+    variant: crc_block40
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_block_a08_pfa
+  where:
+    pool: primary_25
+    variant: crc_block40
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_block_a12_pm
+  where:
+    pool: primary_25
+    variant: crc_block40
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_block_a12_pfa
+  where:
+    pool: primary_25
+    variant: crc_block40
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_frame_a08_pm
+  where:
+    pool: primary_25
+    variant: crc_frame
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_frame_a08_pfa
+  where:
+    pool: primary_25
+    variant: crc_frame
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_frame_a12_pm
+  where:
+    pool: primary_25
+    variant: crc_frame
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_frame_a12_pfa
+  where:
+    pool: primary_25
+    variant: crc_frame
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_logit0_a08_pm
+  where:
+    pool: primary_25
+    variant: fixed_logit0
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_logit0_a08_pfa
+  where:
+    pool: primary_25
+    variant: fixed_logit0
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_logit0_a12_pm
+  where:
+    pool: primary_25
+    variant: fixed_logit0
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_logit0_a12_pfa
+  where:
+    pool: primary_25
+    variant: fixed_logit0
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_unseen_a08_pm
+  where:
+    pool: unseen_15
+    variant: crc_drive
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_unseen_a08_pfa
+  where:
+    pool: unseen_15
+    variant: crc_drive
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_unseen_a12_pm
+  where:
+    pool: unseen_15
+    variant: crc_drive
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_unseen_a12_pfa
+  where:
+    pool: unseen_15
+    variant: crc_drive
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20_a08_pm
+  where:
+    pool: sensitivity_20
+    variant: crc_drive
+    alpha: 0.08
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20_a08_pfa
+  where:
+    pool: sensitivity_20
+    variant: crc_drive
+    alpha: 0.08
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20_a12_pm
+  where:
+    pool: sensitivity_20
+    variant: crc_drive
+    alpha: 0.12
+  column: loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_s20_a12_pfa
+  where:
+    pool: sensitivity_20
+    variant: crc_drive
+    alpha: 0.12
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_block_n
+  where:
+    pool: primary_25
+    variant: crc_block40
+    alpha: 0.08
+  column: n_units
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a04_deg
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.04
+  column: deg_rate
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a04_pfa
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.04
+  column: pfa
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered
+- name: bor_drive_a04_feas
+  where:
+    pool: primary_25
+    variant: crc_drive
+    alpha: 0.04
+  column: feasible_rate
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/registered/boreas_summary_*.csv
+  stage: registered

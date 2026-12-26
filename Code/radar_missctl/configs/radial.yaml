@@ -1,0 +1,103 @@
+# radar_missctl - RADIal experiments of the paper (constant-miss-rate thresholding).
+# Network: FFT-RadNet free-space branch, recording-disjoint split (rerun of 2026-12); no RAC calibrators.
+# Run:  python main.py all --config configs/radial.yaml      Override:  --set control.repeats=50
+
+data:
+  root: data_radial                # contains one folder per trained network (run), see missctl/data/io.py
+  runs: [seed2026, seed2027, seed2028, seed2029, seed2030]
+  sequence_regex: '^(.*?)[_-]?\d+$'   # sequence = frame id without its trailing number
+  range_axis: 1                   # axis of the range bins in [N, H, W] arrays
+  near_first: true                # row 0 = nearest range bin
+  max_frames: null                # limit frames per split (quick tests)
+
+output:
+  dir: outputs_radial
+
+geometry:
+  range_bin_edges: [0.0, 0.33, 0.66, 1.0]    # near / middle / far (fraction of the maximum range)
+
+# Calibrators fitted on the validation split (kind -> missctl/calibrators.py). Remove lines to skip.
+calibrators:
+  - {name: uncalibrated, kind: uncalibrated}
+  - {name: temperature, kind: temperature}
+  - {name: range_temperature, kind: range_temperature}
+  - {name: platt, kind: platt}
+  - {name: isotonic, kind: table, mode: isotonic}
+  - {name: spline, kind: table, mode: spline}
+  - {name: range_isotonic, kind: region_table, mode: isotonic, row_edges: [0.0, 0.33, 0.66, 1.0], col_edges: [0.0, 1.0]}
+  - {name: spatial_hist, kind: region_table, mode: histogram, row_edges: [0.0, 0.33, 0.66, 1.0], col_edges: [0.0, 0.5, 1.0]}
+  - {name: llc, kind: llc}
+  - {name: lts, kind: lts}                              # needs PyTorch; skipped otherwise
+
+control:
+  gamma0: 0.5                     # conventional threshold (reference rule 'fixed')
+  alpha_base: uncalibrated        # alpha = m x validation P_M of this calibrator at gamma0
+  alpha_rel: [0.5, 0.75, 1.0, 1.5, 2.0]
+  alpha_hole: [0.05, 0.10, 0.20]  # absolute targets for the frame event 'hole'
+  losses: [pm, reach_pm, hole]
+  rules: [fixed, one, bin, clutter, ltt]
+  protocols: [halves_seq, halves_frame, val_to_test]
+  repeats: 200                    # random calibration/test splits per run
+  n_levels: 200                   # candidate thresholds
+  B: 1.0                          # bound of the per-frame loss
+  delta: 0.10                     # LTT failure probability
+  clutter_levels: 3
+  hole_cells: 20
+  reach_rows_frac: 0.33           # the near range bin is the ego region for reachability
+  reference: llc                  # calibrator used for the matched-P_FA comparison
+  bin_threshold_baseline: range_temperature
+
+planning:
+  calibrators: [uncalibrated, range_temperature, llc]
+  levels: [0.0, 1.0e-4, 3.0e-4, 1.0e-3, 2.0e-3, 4.0e-3, 8.0e-3, 1.6e-2, 3.2e-2, 6.4e-2]   # validation P_M of the masks
+  lam: 3.0                        # weight of the cost map
+  radius: 0                       # collision radius (cells) used for control
+  radii: [0, 1, 2]
+  alpha_c: [0.05, 0.10, 0.20]     # target collision rates
+  delta: 0.10
+  repeats: 200
+  frames_per_chunk: 50
+  max_frames: null
+  episode: {ego_col: 60, start_max_m: 20.0, min_goal_rows: 20, goal_tol: 4}
+  grid: {r_max: 103.0, theta_max_deg: 44.8, x_min: -30.0, x_max: 30.0, y_min: 0.0, y_max: 80.0, resolution: 0.5}
+  cost: {w_occupancy: 1.0, w_entropy: 0.65, w_density: 0.30, v0: 10.0, quantile: 0.99, clip: 3.0, unknown_risk: 0.85}
+
+report:
+  paper_dir: null                 # where data/ and tables/ of the manuscript are written (null: <output.dir>/paper)
+  main_m: 1.0                     # alpha = main_m x base miss probability, used in the tables
+  planning_alpha_c: 0.1
+  calibrator_order: [uncalibrated, temperature, range_temperature, lts, platt, isotonic, range_isotonic, spline,
+                     spatial_hist, llc, rac, rac20]
+  display_names: {uncalibrated: Uncalibrated, temperature: Global temp., range_temperature: Range temp., lts: LTS,
+                  platt: Platt, isotonic: Isotonic, range_isotonic: Range isotonic, spline: Spline,
+                  spatial_hist: Spatial hist., llc: LLC, rac: RAC, rac20: RAC-20}
+  # figure series (tag: calibrator)
+  reliability: [uncalibrated, platt, rac]
+  reliability_tags: [uncal, platt, rac]
+  ece_groups: {temp: [uncalibrated, temperature, range_temperature], lts: [lts],
+               table: [platt, isotonic, range_isotonic, spline, spatial_hist], llc: [llc], rac: [rac, rac20]}
+  det_curves: {uncal: uncalibrated, lts: lts, llc: llc, rac: rac}
+  gamma0_points: {unc: [uncalibrated], rac: [rac, rac20], tab: [platt, isotonic, spatial_hist, llc]}
+  gamma0_markers: {high: [platt, spatial_hist, llc], low: [uncalibrated, rac]}
+  exceedance_fixed: {uncal: uncalibrated, rac: rac, platt: platt, llc: llc}
+  exceedance_proposed: [uncalibrated, rac, llc, lts, platt]
+  equal_guarantee_extra: [range_temperature, isotonic, spatial_hist, rac20]
+  bin_names: [Near, Middle, Far]
+  control_table: [uncalibrated, platt, spatial_hist, lts, llc, rac, rac20]
+  planning_curves: {uncal: uncalibrated, rt: range_temperature, llc: llc, rac: rac}
+  planning_table: [uncalibrated, range_temperature, llc, rac]
+  # families of paired tests (Holm correction inside each family) and the rows shown in Table IV
+  family_gamma0: [uncalibrated, platt, isotonic, range_isotonic, spline, spatial_hist]
+  show_gamma0: [uncalibrated, platt]
+  family_matched: [[uncalibrated, matched_pfa], [temperature, matched_pfa], [range_temperature, matched_pfa],
+                   [platt, matched_pfa], [isotonic, matched_pfa], [range_temperature, matched_pfa_per_bin]]
+  show_matched: [[uncalibrated, matched_pfa], [range_temperature, matched_pfa_per_bin]]
+  family_equal_guarantee: [[lts, uncalibrated], [rac, uncalibrated], [rac20, uncalibrated], [spatial_hist, uncalibrated],
+                           [llc, uncalibrated], [range_temperature, uncalibrated], [isotonic, uncalibrated], [rac, llc]]
+  show_equal_guarantee: [lts, rac, rac20, spatial_hist, llc]
+  identical_to_base: [platt, isotonic]
+  family_planning: [[llc, uncalibrated], [rac, uncalibrated], [range_temperature, uncalibrated], [rac, llc]]
+  short_names: {uncalibrated: Uncal., range_temperature: 'R.\,temp.'}
+  rule_labels: {fixed: '$\gamma_0=0.5$', one: 'Prop., one thr.', bin: 'Prop., per bin', clutter: 'Prop., per entropy'}
+  protocol_labels: {halves_seq: Random halves, val_to_test: Val.-to-test}
+  planner_labels: {soft: cost map only, fixed: 'mask, $\gamma_0=0.5$', ltt: 'mask, LTT ($\alpha_{\mathrm{c}}=0.1$)'}

@@ -1,0 +1,345 @@
+- name: cs_a_H_found
+  where:
+    planner: astar
+    method: global_H
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_H_fc
+  where:
+    planner: astar
+    method: global_H
+  column: found_and_coll
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_H_sw
+  where:
+    planner: astar
+    method: global_H
+  column: found_and_swept
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_H_swmax
+  where:
+    planner: astar
+    method: global_H
+  column: found_and_swept
+  agg: max
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_K_found
+  where:
+    planner: astar
+    method: corridor_K
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_K_fc
+  where:
+    planner: astar
+    method: corridor_K
+  column: found_and_coll
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_K_sw
+  where:
+    planner: astar
+    method: corridor_K
+  column: found_and_swept
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_K_swmax
+  where:
+    planner: astar
+    method: corridor_K
+  column: found_and_swept
+  agg: max
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_KG_found
+  where:
+    planner: astar
+    method: corridor_KG
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_KG_fc
+  where:
+    planner: astar
+    method: corridor_KG
+  column: found_and_coll
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_KG_sw
+  where:
+    planner: astar
+    method: corridor_KG
+  column: found_and_swept
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_a_KG_swmax
+  where:
+    planner: astar
+    method: corridor_KG
+  column: found_and_swept
+  agg: max
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_H_found
+  where:
+    planner: lattice
+    method: global_H
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_H_fc
+  where:
+    planner: lattice
+    method: global_H
+  column: found_and_coll
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_H_sw
+  where:
+    planner: lattice
+    method: global_H
+  column: found_and_swept
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_H_swmax
+  where:
+    planner: lattice
+    method: global_H
+  column: found_and_swept
+  agg: max
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_K_found
+  where:
+    planner: lattice
+    method: corridor_K
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_K_fc
+  where:
+    planner: lattice
+    method: corridor_K
+  column: found_and_coll
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_K_sw
+  where:
+    planner: lattice
+    method: corridor_K
+  column: found_and_swept
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_K_swmax
+  where:
+    planner: lattice
+    method: corridor_K
+  column: found_and_swept
+  agg: max
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_KG_found
+  where:
+    planner: lattice
+    method: corridor_KG
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_KG_fc
+  where:
+    planner: lattice
+    method: corridor_KG
+  column: found_and_coll
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_KG_sw
+  where:
+    planner: lattice
+    method: corridor_KG
+  column: found_and_swept
+  agg: mean
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cs_l_KG_swmax
+  where:
+    planner: lattice
+    method: corridor_KG
+  column: found_and_swept
+  agg: max
+  fmt: '{:.4f}'
+  csv: results/addenda/clearance_swept_*_b24_swept.csv
+  stage: registered
+- name: cc_0_found
+  where:
+    d_min: 0.0
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_0_fcd
+  where:
+    d_min: 0.0
+  column: found_and_coll_d
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_0_fck0
+  where:
+    d_min: 0.0
+  column: found_and_coll_d_at_k0
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_0_pfa
+  where:
+    d_min: 0.0
+  column: pfa_roi
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_0_fcdmax
+  where:
+    d_min: 0.0
+  column: found_and_coll_d
+  agg: max
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_05_found
+  where:
+    d_min: 0.5
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_05_fcd
+  where:
+    d_min: 0.5
+  column: found_and_coll_d
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_05_fck0
+  where:
+    d_min: 0.5
+  column: found_and_coll_d_at_k0
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_05_pfa
+  where:
+    d_min: 0.5
+  column: pfa_roi
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_05_fcdmax
+  where:
+    d_min: 0.5
+  column: found_and_coll_d
+  agg: max
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_10_found
+  where:
+    d_min: 1.0
+  column: found
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_10_fcd
+  where:
+    d_min: 1.0
+  column: found_and_coll_d
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_10_fck0
+  where:
+    d_min: 1.0
+  column: found_and_coll_d_at_k0
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_10_pfa
+  where:
+    d_min: 1.0
+  column: pfa_roi
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_10_fcdmax
+  where:
+    d_min: 1.0
+  column: found_and_coll_d
+  agg: max
+  fmt: '{:.3f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
+- name: cc_10_nmask
+  where:
+    d_min: 1.0
+    k: 0
+  column: k
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/clearance_swept_*_b24_clearance.csv
+  stage: registered
