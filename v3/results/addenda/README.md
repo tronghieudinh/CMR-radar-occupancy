@@ -1,4 +1,4 @@
-# Analyses after the registered run (addenda B1 to B26)
+# Analyses after the registered run (addenda B1 to B32)
 
 The registered evaluation was run once from the frozen commit (see `README.md` at the top of the repository). The analyses below were added afterwards. Each is post hoc in time and is marked as such in the paper. B1 to B3 followed the first look at the registered results. Each later addendum was planned in a written note before it was run; the notes are kept in the authors' working repository and are available to reviewers on request. The table at the end gives the dates of the plans and of the results. The result files carry the date of the run in their names. The paper reports each analysis in the section of the supplement named in the last column (S = supplement) or in the main text.
 
@@ -18,6 +18,11 @@ The registered evaluation was run once from the frozen commit (see `README.md` a
 | B21, B22 | Time per frame of the added components | `v3/pipeline/audit/measure_latency.py` | `latency_*` | S V, main text |
 | B23, B25 | Diagnostics of the calibration units: differences between units, drift in time, agreement between networks | `v3/pipeline/audit/exchangeability_diagnostics.py` | `exchangeability_*` | S II, main text |
 | B24, B26 | Clearance greater than zero and collisions on the segments between path cells | `v3/pipeline/audit/clearance_swept_check.py` | `clearance_swept_*` | S XI, main text |
+| B27, B30 | Loss parameters r0 and mu chosen on a selection set of 6 recordings, threshold calibrated on the other 12 (RADIal, last-epoch networks) | `v3/pipeline/sa_cmr/addendum_radial_selection_split.py` | `b27_selection_*` | S XIII, main text |
+| B28, B31 | Front-edge term switched off, and uniform cell loss, on Boreas (lidar labels) | `v3/pipeline/sa_cmr/addendum_boreas_edge_ablation.py` | `b28_edge_*` | S XVII, main text |
+| B29, B32 | Loss of the online rule over the first minutes of a weather stream, and coverage of the sensor-health gate | `v3/pipeline/sa_cmr/addendum_online_short_horizon.py` | `b29_*` | S X, main text |
+
+`v3/pipeline/sa_cmr/run_addenda_b27_b29.sh` runs B27 to B29; it needs the environment variables named in its header.
 
 The numbers of every addendum in the paper are generated from these files by the scripts of `v3/paper/` (`make_numbers.py`, `text_numbers.py`, `gen_*.py`).
 
@@ -33,6 +38,7 @@ Commit times (UTC+7) in the authors' working repository, 2026-12-25 unless state
 | B11, B12 | 12:29 | 13:04 |
 | B14, B15 | 14:05 | 16:04 |
 | B17 | 16:33 | 16:38 |
+| B27 to B29 | 08:22 (2026-12-27) | 10:12 (2026-12-27) |
 
 For B19 to B26 the written plan precedes the run in the working note, but plan and result share one commit (23:17 and 23:51 on 2026-12-25, 00:42 on 2026-12-26), so the repository history does not show the order. B1 to B3 have no earlier plan (post hoc).
 

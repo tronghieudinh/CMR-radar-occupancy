@@ -28,6 +28,7 @@ Every Python file with the first line of its description; inputs and outputs are
 - `Code/radar_missctl/missctl/model/valeo_fftradnet.py`: Build the free-space (segmentation) branch of FFT-RadNet from a local checkout of the authors' repository.
 - `v3/paper/gen_ablation_spec.py`: Write numbers_spec_ablation*.yaml: the macro entries of Table IV (ablation V0 to V4 on RADIal, 0-50 m).
 - `v3/paper/gen_addendum_spec.py`: Write numbers_spec_addendum.yaml: macro entries of the post-hoc blind-zone table of the supplement.
+- `v3/paper/gen_b27_b29_spec.py`: Write numbers_spec_b27_b29.yaml: macro entries of addenda B27 (selection split), B28 (edge term on Boreas), B29 (short horizon, gate).
 - `v3/paper/gen_boreas_spec.py`: Write numbers_spec_boreas.yaml: the macro entries of Table "Boreas leave-one-drive-out" (realized PM/alpha and PFA by unit).
 - `v3/paper/gen_clearance_spec.py`: Write numbers_spec_clearance.yaml: macro entries of the swept-cell and clearance tables (addendum B24, results in B26).
 - `v3/paper/gen_exchangeability_spec.py`: Write numbers_spec_exchangeability.yaml: macro entries of the unit diagnostics (addendum B23, results in B25).
@@ -55,10 +56,13 @@ Every Python file with the first line of its description; inputs and outputs are
 - `v3/pipeline/boreas_extra/verify_boreas_extra_download.py`: Check that every extra Boreas sequence was downloaded completely.
 - `v3/pipeline/sa_cmr/addendum_blind_zone.py`: Post-hoc analysis after the freeze: realized P_M and P_FA on RADIal test with the camera blind zone left out.
 - `v3/pipeline/sa_cmr/addendum_boreas_cluster_ablation.py`: Cluster-weight ablation of the safe loss on Boreas (addendum B15): kappa and c_min around the registered centre (0.5, 2).
+- `v3/pipeline/sa_cmr/addendum_boreas_edge_ablation.py`: Front-edge term on Boreas (addendum B28): mu = 0.5 (registered) against mu = 0, with the uniform cell loss as a yardstick.
 - `v3/pipeline/sa_cmr/addendum_boreas_unseen10.py`: Boreas drive rule calibrated on the ten clear extra drives that the networks never saw (addendum B14).
 - `v3/pipeline/sa_cmr/addendum_gate_off.py`: Post-hoc analysis: the online rule on the weather drives with the sensor-health gate switched off (prediction P4.4).
 - `v3/pipeline/sa_cmr/addendum_lastepoch_val_loss.py`: Validation loss of the exported last-epoch logits against the exported selected-checkpoint logits (addendum B9, prediction L1).
+- `v3/pipeline/sa_cmr/addendum_online_short_horizon.py`: Short-horizon behavior of the online rule and coverage of the sensor-health gate on the weather drives (addendum B29).
 - `v3/pipeline/sa_cmr/addendum_p54.py`: Post-hoc analysis: the collision probability against the probability of the reachability event (prediction P5.4).
+- `v3/pipeline/sa_cmr/addendum_radial_selection_split.py`: Loss parameters chosen on a selection set that is disjoint from the calibration recordings (addendum B27, RADIal).
 - `v3/pipeline/sa_cmr/addendum_unit_bootstrap.py`: Per-recording losses of the registered RADIal unit rules and their two-level bootstrap intervals (addendum B12).
 - `v3/pipeline/sa_cmr/baseline_lts.py`: Temperature-type baselines (G1, TN1): range-conditioned temperature scaling and local temperature scaling (LTS).
 - `v3/pipeline/sa_cmr/baseline_os_cfar.py`: Logit-domain 2D ordered-statistic CFAR baseline (G1, TN1) for the RADIal validation split.

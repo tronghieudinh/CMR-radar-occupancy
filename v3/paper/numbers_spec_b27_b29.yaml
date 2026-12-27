@@ -1,0 +1,721 @@
+- name: sel_a08_chosen_rec
+  where:
+    alpha: 0.08
+  column: chosen_own_ratio_rec
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_reg_rec
+  where:
+    alpha: 0.08
+  column: registered_own_ratio_rec
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_chosen_pfa
+  where:
+    alpha: 0.08
+  column: chosen_pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_reg_pfa
+  where:
+    alpha: 0.08
+  column: registered_pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_chosen_regloss
+  where:
+    alpha: 0.08
+  column: chosen_registered_loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_netmax
+  where:
+    alpha: 0.08
+  column: chosen_rec_ratio_max_over_networks
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_over1
+  where:
+    alpha: 0.08
+  column: chosen_rec_over_1_share
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_dpfa
+  where:
+    alpha: 0.08
+  column: pfa_chosen_minus_registered
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_share_reg
+  where:
+    alpha: 0.08
+  column: share_registered_chosen
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_met
+  where:
+    alpha: 0.08
+  column: constraint_met
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a08_corner
+  where:
+    alpha: 0.08
+    chosen: r15_m0.75
+  column: split
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/b27_selection_rows_*.csv
+  stage: registered
+- name: sel_a08_rows
+  where:
+    alpha: 0.08
+  column: rows
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_chosen_rec
+  where:
+    alpha: 0.1
+  column: chosen_own_ratio_rec
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_reg_rec
+  where:
+    alpha: 0.1
+  column: registered_own_ratio_rec
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_chosen_pfa
+  where:
+    alpha: 0.1
+  column: chosen_pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_reg_pfa
+  where:
+    alpha: 0.1
+  column: registered_pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_chosen_regloss
+  where:
+    alpha: 0.1
+  column: chosen_registered_loss_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_netmax
+  where:
+    alpha: 0.1
+  column: chosen_rec_ratio_max_over_networks
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_over1
+  where:
+    alpha: 0.1
+  column: chosen_rec_over_1_share
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_dpfa
+  where:
+    alpha: 0.1
+  column: pfa_chosen_minus_registered
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_share_reg
+  where:
+    alpha: 0.1
+  column: share_registered_chosen
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_met
+  where:
+    alpha: 0.1
+  column: constraint_met
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: sel_a10_corner
+  where:
+    alpha: 0.1
+    chosen: r15_m0.75
+  column: split
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/b27_selection_rows_*.csv
+  stage: registered
+- name: sel_a10_rows
+  where:
+    alpha: 0.1
+  column: rows
+  agg: mean
+  fmt: '{:.0f}'
+  csv: results/addenda/b27_selection_summary_*.csv
+  stage: registered
+- name: ed_centre_pfa
+  where:
+    variant: centre
+  column: pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_centre_own
+  where:
+    variant: centre
+  column: own_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_centre_uni
+  where:
+    variant: centre
+  column: uniform_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_mu0_pfa
+  where:
+    variant: mu0
+  column: pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_mu0_own
+  where:
+    variant: mu0
+  column: own_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_mu0_uni
+  where:
+    variant: mu0
+  column: uniform_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_uniform_pfa
+  where:
+    variant: uniform
+  column: pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_uniform_own
+  where:
+    variant: uniform
+  column: own_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_uniform_uni
+  where:
+    variant: uniform
+  column: uniform_ratio
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_diff
+  where:
+    variant: mu0_minus_centre_pfa
+  column: pfa
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: ed_ownmax
+  where:
+    variant: centre
+  column: own_max
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b28_edge_summary_*.csv
+  stage: registered
+- name: pra_120_med
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_120_q90
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: prs_120_med
+  where:
+    method: static
+    window: 120
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rls_120_q90
+  where:
+    method: static
+    window: 120
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_120_bound
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: bound_ratio
+  agg: median
+  fmt: '{:.1f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_120_within
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: within_bound
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_120_n
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: ratio
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_120_max
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: max
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: rla_120_frac
+  where:
+    method: aci_unclipped_d40
+    window: 120
+  column: frac_above_1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_600_med
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_600_q90
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: prs_600_med
+  where:
+    method: static
+    window: 600
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rls_600_q90
+  where:
+    method: static
+    window: 600
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_600_bound
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: bound_ratio
+  agg: median
+  fmt: '{:.1f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_600_within
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: within_bound
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_600_n
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: ratio
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_600_max
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: max
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: rla_600_frac
+  where:
+    method: aci_unclipped_d40
+    window: 600
+  column: frac_above_1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_1200_med
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_1200_q90
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: prs_1200_med
+  where:
+    method: static
+    window: 1200
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rls_1200_q90
+  where:
+    method: static
+    window: 1200
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_1200_bound
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: bound_ratio
+  agg: median
+  fmt: '{:.1f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_1200_within
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: within_bound
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_1200_n
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: ratio
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_1200_max
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: max
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: rla_1200_frac
+  where:
+    method: aci_unclipped_d40
+    window: 1200
+  column: frac_above_1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_2400_med
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_2400_q90
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: prs_2400_med
+  where:
+    method: static
+    window: 2400
+  column: ratio
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rls_2400_q90
+  where:
+    method: static
+    window: 2400
+  column: q90
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: pra_2400_bound
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: bound_ratio
+  agg: median
+  fmt: '{:.1f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_2400_within
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: within_bound
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: pra_2400_n
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: ratio
+  agg: count
+  fmt: '{:.0f}'
+  csv: results/addenda/b29_short_horizon_prefix_*.csv
+  stage: registered
+- name: rla_2400_max
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: max
+  agg: median
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: rla_2400_frac
+  where:
+    method: aci_unclipped_d40
+    window: 2400
+  column: frac_above_1
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_short_horizon_rolling_*.csv
+  stage: registered
+- name: gt_open_med
+  where:
+    method: static
+  column: open_share
+  agg: median
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_open_min
+  where:
+    method: static
+  column: open_share
+  agg: min
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_snow_open
+  where:
+    method: static
+    drive: boreas-2021-01-26-10-59
+  column: open_share
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_snow_run
+  where:
+    method: static
+    drive: boreas-2021-01-26-10-59
+  column: longest_closed_run
+  agg: max
+  fmt: '{:.0f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fa_open
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-01-26-11-22
+  column: open_share
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fa_lopen
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-01-26-11-22
+  column: loss_open
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fa_lclosed
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-01-26-11-22
+  column: loss_closed
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fb_open
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-07-20-17-33
+  column: open_share
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fb_lopen
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-07-20-17-33
+  column: loss_open
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fb_lclosed
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-07-20-17-33
+  column: loss_closed
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fc_open
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-11-28-09-18
+  column: open_share
+  agg: mean
+  fmt: '{:.2f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fc_lopen
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-11-28-09-18
+  column: loss_open
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
+- name: gt_fc_lclosed
+  where:
+    method: aci_unclipped_d40
+    drive: boreas-2021-11-28-09-18
+  column: loss_closed
+  agg: mean
+  fmt: '{:.3f}'
+  csv: results/addenda/b29_gate_coverage_*.csv
+  stage: registered
