@@ -12,7 +12,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
-modules=(LossCurve ThresholdRule DelayedAci LowerBound GappedSubblocks PathCollision CorridorReachability CalibrationInvariance JointThreshold JointGuarantee JointGuaranteeData DataDependentCandidates ShiftBound AnnotationOmission Counterexamples Summary)
+modules=(LossCurve ThresholdRule DelayedAci LowerBound GappedSubblocks PathCollision CorridorReachability CalibrationInvariance JointThreshold JointGuarantee JointGuaranteeData DataDependentCandidates ShiftBound AnnotationOmission Counterexamples SelectionStability LttOrdering LttValidity Summary)
 
 # `sorry` and new axioms are failures, whatever the compiler says.
 if grep -nE '^\s*(sorry|axiom)\b|\bsorry\b' "$here"/CmrFormal/*.lean | grep -v '^\S*:[0-9]*:\s*--' ; then

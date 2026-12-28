@@ -39,14 +39,18 @@ Every Python file with the first line of its description; inputs and outputs are
 - `v3/paper/gen_sim_spec.py`: Write numbers_spec_sim.yaml: macro entries for the Monte Carlo statement of the supplement (Theorem 2 check).
 - `v3/paper/gen_supp_spec.py`: Write numbers_spec_supp.yaml: macro entries of the supplement tables (full range and validation sweeps).
 - `v3/paper/make_figures.py`: Build the figures of the manuscript from result CSV files.
+- `v3/paper/make_followup_figures.py`: Figures of the follow-up analyses (addendum B35): edge cells on several frames, and the weather policies per drive with the step-size trade-off.
 - `v3/paper/make_numbers.py`: Build tables/numbers_*.tex: LaTeX macros with the numbers of the paper, read from the result CSV files.
 - `v3/paper/text_numbers.py`: Compute the derived numbers quoted in the prose of the manuscript from the registered result files.
 - `v3/pipeline/audit/acf_by_recording.py`: Autocorrelation of the per-frame miss loss on the validation part (TN3 part B).
 - `v3/pipeline/audit/audit_logits.py`: Audit stored logits (format: <run>/{val,test}_{logits,labels}.npy + frame_ids_*.txt).
 - `v3/pipeline/audit/clearance_swept_check.py`: Clearance and swept-cell check of the corridor guarantee on RADIal (addendum B24).
 - `v3/pipeline/audit/exchangeability_diagnostics.py`: Diagnostics of the units used for calibration: how much they differ, whether the loss drifts with recording time, and whether
+- `v3/pipeline/audit/export_edge_cells.py`: Export the occupied cells and the front-edge cells of a few frames for the edge-cell figure (addendum B35d).
 - `v3/pipeline/audit/export_figure_frame.py`: Export one RADIal test frame with every mask and the corridor path, for the qualitative figure (addendum B19).
+- `v3/pipeline/audit/make_selection_split.py`: Three-way recording split of RADIal with a selection set taken from the training recordings (addendum B42).
 - `v3/pipeline/audit/measure_latency.py`: Per-frame latency of the components that the method adds to a radar occupancy network (addendum B21).
+- `v3/pipeline/audit/split_selection_exports.py`: Cut the logits exported by a network of the three-way split (addendum B42) into the parts the evaluation reads.
 - `v3/pipeline/boreas_extra/boreas_extra_lib.py`: Small helpers for the Boreas extra-drive pipeline (verification, inventory, camera samples).
 - `v3/pipeline/boreas_extra/chain_ready.py`: Tell the cron watcher whether the extra-Boreas chain has work to do now.
 - `v3/pipeline/boreas_extra/check_lodo_new_exports.py`: Integrity check of the leave-one-drive-out exports on the extra drives.
@@ -57,13 +61,24 @@ Every Python file with the first line of its description; inputs and outputs are
 - `v3/pipeline/sa_cmr/addendum_blind_zone.py`: Post-hoc analysis after the freeze: realized P_M and P_FA on RADIal test with the camera blind zone left out.
 - `v3/pipeline/sa_cmr/addendum_boreas_cluster_ablation.py`: Cluster-weight ablation of the safe loss on Boreas (addendum B15): kappa and c_min around the registered centre (0.5, 2).
 - `v3/pipeline/sa_cmr/addendum_boreas_edge_ablation.py`: Front-edge term on Boreas (addendum B28): mu = 0.5 (registered) against mu = 0, with the uniform cell loss as a yardstick.
+- `v3/pipeline/sa_cmr/addendum_boreas_label_hits.py`: How much of the Boreas "occupied" label is an obstacle that the lidar hit (addendum B49).
+- `v3/pipeline/sa_cmr/addendum_boreas_seen_unseen.py`: Boreas calibration drives seen or unseen in training: paired comparison on identical frames (addendum B37).
 - `v3/pipeline/sa_cmr/addendum_boreas_unseen10.py`: Boreas drive rule calibrated on the ten clear extra drives that the networks never saw (addendum B14).
 - `v3/pipeline/sa_cmr/addendum_gate_off.py`: Post-hoc analysis: the online rule on the weather drives with the sensor-health gate switched off (prediction P4.4).
 - `v3/pipeline/sa_cmr/addendum_lastepoch_val_loss.py`: Validation loss of the exported last-epoch logits against the exported selected-checkpoint logits (addendum B9, prediction L1).
+- `v3/pipeline/sa_cmr/addendum_online_eta_tradeoff.py`: Step-size trade-off of delayed online control on the weather streams (addendum B35c).
 - `v3/pipeline/sa_cmr/addendum_online_short_horizon.py`: Short-horizon behavior of the online rule and coverage of the sensor-health gate on the weather drives (addendum B29).
 - `v3/pipeline/sa_cmr/addendum_p54.py`: Post-hoc analysis: the collision probability against the probability of the reachability event (prediction P5.4).
+- `v3/pipeline/sa_cmr/addendum_radial_gap_selection.py`: Gap g of the sub-block tier chosen on the selection recordings of the three-way split (addendum B46, RADIal).
+- `v3/pipeline/sa_cmr/addendum_radial_grid_resolution.py`: Fixed threshold grid against rank-based candidates under strictly increasing score maps (addendum B39a, RADIal, Major 14).
+- `v3/pipeline/sa_cmr/addendum_radial_robustness.py`: Robustness analyses on RADIal (addendum B33): calibration across days, the gap g of the sub-block tier, and a temperature baseline fitted on separate recordings.
+- `v3/pipeline/sa_cmr/addendum_radial_selection_r2.py`: Selection rule R2 with a common yardstick, on the networks trained on the registered split (addendum B43).
 - `v3/pipeline/sa_cmr/addendum_radial_selection_split.py`: Loss parameters chosen on a selection set that is disjoint from the calibration recordings (addendum B27, RADIal).
+- `v3/pipeline/sa_cmr/addendum_radial_selection_stability.py`: Selection on a separate set with an extended grid, and stability of a same-data selection (addendum B40, RADIal, Critical 2).
+- `v3/pipeline/sa_cmr/addendum_radial_selection_threeway.py`: Loss parameters chosen on a selection set of networks that never saw it, calibration and test untouched (addendum B42).
+- `v3/pipeline/sa_cmr/addendum_radial_vehicle_detection.py`: Vehicle detection by range and by window coverage on RADIal (addendum B35a).
 - `v3/pipeline/sa_cmr/addendum_unit_bootstrap.py`: Per-recording losses of the registered RADIal unit rules and their two-level bootstrap intervals (addendum B12).
+- `v3/pipeline/sa_cmr/addendum_unit_distribution.py`: Distribution of the realised loss over evaluation units (addendum B39b, Major 15 of the review).
 - `v3/pipeline/sa_cmr/baseline_lts.py`: Temperature-type baselines (G1, TN1): range-conditioned temperature scaling and local temperature scaling (LTS).
 - `v3/pipeline/sa_cmr/baseline_os_cfar.py`: Logit-domain 2D ordered-statistic CFAR baseline (G1, TN1) for the RADIal validation split.
 - `v3/pipeline/sa_cmr/baselines_g1_g2.py`: Baseline groups G1 and G2 for TN2 on the RADIal validation split (same resampling, grid and metrics as the V0-V4 driver).

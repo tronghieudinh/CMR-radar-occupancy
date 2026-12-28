@@ -1,6 +1,6 @@
 # Conformal Risk Control for Automotive Radar Occupancy Grids Under Temporal Dependence and Weather Shift
 
-Code, registered design, and results of the paper by Trong-Minh Hoang, Minh-Hoang Nguyen, Thanh-Long Tran, Yibeltal F. Alem, and Trong-Hieu Dinh.
+Code, registered design, and results of the paper by Trong-Minh Hoang, Thanh-Long Tran, Minh-Hoang Nguyen, Yibeltal F. Alem, and Trong-Hieu Dinh.
 
 A threshold on the score of a learned radar occupancy grid is chosen by conformal risk control with a range-weighted loss that includes the front
 edge of obstacles, a joint threshold for occupancy and vehicle labels, an explicit choice of calibration unit (recordings or drives carry the
@@ -18,7 +18,7 @@ Experiments use RADIal and Boreas. The design and the predictions were written b
 | `v3/results/addenda/` | results of analyses made after the registered run (marked post hoc in the paper) |
 | `v3/results/splits/` | lists of the frames and drives of every split (identifier and index lists only, no data), with `MANIFEST.json` |
 | `v3/results/` (other folders) | the few pilot and simulation files that numbers of the paper read |
-| `v3/paper/` | scripts that build every number and figure of the paper from the result files (`make_numbers.py`, `text_numbers.py`, `make_figures.py`, `gen_*.py`, specifications) and the tests of the first three |
+| `v3/paper/` | scripts that build every number and figure of the paper from the result files (`make_numbers.py`, `text_numbers.py`, `make_figures.py`, `gen_*.py`, specifications) and their tests |
 | `formal/` | Lean 4 formalization of the finite-sample arguments |
 | `Code/radar_missctl/` | data preparation, network training and logit export for RADIal and Boreas; only the commands `download-boreas`, `prepare-boreas`, and `train` of `main.py` belong to this release |
 
@@ -35,7 +35,9 @@ The datasets are not redistributed. Get them from their authors.
 
 The FFT-RadNet code and the beamforming calibration table of RADIal belong to Valeo and are not part of this repository; `Code/radar_missctl/missctl/model/valeo_fftradnet.py` loads the network from a checkout that you obtain yourself.
 
-**One frame of RADIal.** The two files `v3/results/addenda/figure_frame_20261225_b19.csv` and `.json` hold values derived from one frame of the RADIal dataset (Valeo): scores of our network, cell labels derived from the annotation, and a path; they hold no raw radar data and no camera image. The terms of the dataset are not stated in its repository. We wrote to the contact named there (email of 9 December 2026; a second address bounced) and opened an issue on the licence (`valeoai/RADIal#85`), and have received no answer. We will remove the files if the data owner asks us to.
+**One frame of RADIal.** The two files `v3/results/addenda/figure_frame_20261225_b19.csv` and `.json` hold values derived from one frame of the RADIal dataset (Valeo): scores of our network, cell labels derived from the annotation, and a path; they hold no raw radar data and no camera image. The terms of the dataset are not stated in its repository. We wrote to the contact named there (email of 9 December 2026; a second address bounced) and opened an issue on the licence (`valeoai/RADIal#85`),. A representative of the RADIal authors has since confirmed that the data may be used and the results published. We will remove the files if the data owner asks us to.
+
+**Boreas labels.** On Boreas, a cell labeled occupied is a cell that the lidar did not observe as free, not necessarily a measured obstacle (addendum B49). Where a comment in a frozen file says otherwise, this note applies.
 
 ## Install
 

@@ -23,6 +23,9 @@ import CmrFormal.JointGuaranteeData
 import CmrFormal.DataDependentCandidates
 import CmrFormal.CorridorReachability
 import CmrFormal.Counterexamples
+import CmrFormal.SelectionStability
+import CmrFormal.LttOrdering
+import CmrFormal.LttValidity
 
 -- Eq. (1): P_M non-decreasing, P_FA non-increasing, P_M(-inf) = 0
 #print axioms Cmr.missProb_isLossCurve
@@ -106,3 +109,19 @@ import CmrFormal.Counterexamples
 #print axioms Cmr.clipped_two_frame_cycle
 #print axioms Cmr.fallback_bound
 #print axioms Cmr.fallback_feasible_iff
+-- Proposition 5 of the supplement (loss parameters chosen on the calibration units) and the eligible-frame remark
+#print axioms Cmr.selection_stability
+#print axioms Cmr.eligible_average_le
+-- Theorem 4, Part 2 for Learn-then-Test thresholds (p-values nondecreasing, fixed-sequence testing, ordering)
+#print axioms Cmr.h1_antitoneOn
+#print axioms Cmr.g1_mono
+#print axioms Cmr.g2_mono
+#print axioms Cmr.pvalue_mono
+#print axioms Cmr.acceptedLen_anti
+#print axioms Cmr.ltt_threshold_ordering
+#print axioms Cmr.ltt_pfa_ordering
+-- Theorem 4, Part 3 (LTT): validity of the Hoeffding--Bentkus p-value and of the fixed-sequence threshold,
+-- with the cited theorems of Hoeffding and Bentkus as hypotheses (HoeffdingKL, BentkusHB, BinomialCdfAntitone)
+#print axioms Cmr.h1_mono_right
+#print axioms Cmr.pvalue_valid
+#print axioms Cmr.ltt_validity

@@ -50,7 +50,11 @@ the `+1` margin from `Feasible`, and a syntax error are each rejected.
 | Paper, Theorem 4: corridor and goal-consistent losses are loss curves; confined planners collide only through `H_K`; `Found and Coll` only through `H_{K,G}`; `H_{K,G} <= H_K <= H` and `P_FA` dominance order | `lossK_isLossCurve`, `lossKG_isLossCurve`, `lossKG_le_lossK`, `lossK_le_lossH`, `confined_collision_imp`, `found_collision_imp`, `event_prob_bound`, `rule_anti`, `pfa_dominance` | CorridorReachability |
 | Proposition 2 (shift bound) and the interval bound (also Supplement, "Shift Bound on an Interval") | `shift_bound`, `shift_bound_interval` | ShiftBound |
 | Proposition 3 (path collision implies a reachable missed cell; H is a loss) | `collision_imp_reachableMissed`, `lossH_isLossCurve`, `collisions_bounded` | PathCollision |
+| Paper, Theorem 4, Part 2 for Learn-then-Test thresholds: the Hoeffding--Bentkus p-value is nondecreasing in the empirical risk (`g1` through the convexity of `klFun`, `g2` as a distribution function), fixed-sequence testing accepts a longer initial segment for smaller p-values, so `gamma_{K,T} >= gamma_K >= gamma_H` and `P_FA` is ordered the other way | `h1_antitoneOn`, `g1_mono`, `g2_mono`, `pvalue_mono`, `acceptedLen_anti`, `ltt_threshold_ordering`, `ltt_pfa_ordering` | LttOrdering |
+| Paper, Theorem 4, Part 3 (LTT): with i.i.d. units, the Hoeffding--Bentkus p-value is valid at the first null threshold, and the fixed-sequence threshold exceeds the risk `alpha_c` with probability at most `delta`. **Cited theorems used as hypotheses, not reproved:** Hoeffding (1963) Theorem 1 (`HoeffdingKL`), Bentkus (2004) Theorem 1.2 (`BentkusHB`), monotonicity of the binomial distribution function in its parameter (`BinomialCdfAntitone`) | `pvalue_valid`, `ltt_validity` | LttValidity |
 | Necessity of the `+1` margin, of "strictly" increasing | `plugin_violates_bound`, `nonstrict_changes_mask` | Counterexamples |
+| Supplement, Proposition 5 (loss parameters chosen from the calibration units; expected loss `<= alpha + delta`, `delta` = probability that the choice changes when the new unit joins) | `selection_stability` | SelectionStability |
+| Proposition 3, offline--online remark: the mean over all frames is at most the mean over the eligible frames when the others have loss zero | `eligible_average_le` | SelectionStability |
 | Numbers: 49 recordings for alpha = 0.0202, 8 too few, 52 blocks, 266 frames | `feasibility_numbers` | Counterexamples |
 
 `CmrFormal/Summary.lean` prints the axioms of each.
@@ -87,9 +91,12 @@ Not formalized (the check is therefore silent on them):
 * **Theorem 3.** Proved for the clean frames with arrived feedback (`s < T - Delta`); the
   "flush" of the paper up to `T + Delta` is the same theorem applied at horizon
   `T + Delta`, so it covers all clean frames `s < T`.
-* **Theorem 4, Part 3 (LTT).** The binomial stochastic-dominance argument is not
-  formalized; Part 2 is formalized for the CRC thresholds (`pfa_dominance`), not for
-  the LTT thresholds (monotonicity of the p-values in the counts).
+* **Theorem 4, Part 3 (LTT).** Formalized in `LttValidity` (fixed-sequence argument, nesting of the two
+  p-value events, validity of the Hoeffding--Bentkus p-value) **given three cited results as hypotheses**:
+  `HoeffdingKL` (Hoeffding 1963, Thm 1, lower tail), `BentkusHB` (Bentkus 2004, Thm 1.2, with the log-linear
+  interpolation `P°` bounded by the survival function at the lower adjacent atom, which gives `⌈n r⌉`) and
+  `BinomialCdfAntitone`. These are stated for every finite probability space and are not axioms. Part 2 is
+  formalized for the CRC thresholds (`pfa_dominance`) and for the LTT thresholds (`LttOrdering`).
 * **Theorems 1 and 4** are proved for the model written in the Lean files (finite
   probability space; corridor, start and goal regions fixed); the corridor losses are
   defined in `CorridorReachability.lean`.

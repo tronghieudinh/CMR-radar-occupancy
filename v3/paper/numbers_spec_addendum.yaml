@@ -374,3 +374,35 @@
   fmt: '{:.2f}'
   csv: results/addenda/blind_zone_cells_*_v2.csv
   stage: registered
+- name: lab_occ_hit
+  csv: results/addenda/b49_label_hits_*.csv
+  where:
+    drive: all
+  column: occ_hit
+  agg: mean
+  fmt: '{:.2f}'
+  stage: registered
+- name: lab_occ_hit_w
+  csv: results/addenda/b49_label_hits_*.csv
+  where:
+    drive: all
+  column: occ_hit_w
+  agg: mean
+  fmt: '{:.2f}'
+  stage: registered
+- name: lab_edge_hit
+  csv: results/addenda/b49_label_hits_*.csv
+  where:
+    drive: all
+  column: edge_hit
+  agg: mean
+  fmt: '{:.2f}'
+  stage: registered
+- name: lab_frames
+  csv: results/addenda/b49_label_hits_*.csv
+  where:
+    drive: all
+  column: frames
+  agg: mean
+  fmt: '{:.0f}'
+  stage: registered

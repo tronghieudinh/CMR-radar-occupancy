@@ -1,0 +1,66 @@
+[
+ {
+  "dataset": "RADIal",
+  "frame": "RECORD@2020-11-21_12.11.17_014880",
+  "edge_cells": 448,
+  "clusters": 1,
+  "clusters_ge_cmin": 1,
+  "kept_cells": 448
+ },
+ {
+  "dataset": "RADIal",
+  "frame": "RECORD@2020-11-22_08.53.42_004375",
+  "edge_cells": 448,
+  "clusters": 1,
+  "clusters_ge_cmin": 1,
+  "kept_cells": 448
+ },
+ {
+  "dataset": "RADIal",
+  "frame": "RECORD@2020-11-22_11.51.27_014546",
+  "edge_cells": 448,
+  "clusters": 1,
+  "clusters_ge_cmin": 1,
+  "kept_cells": 448
+ },
+ {
+  "dataset": "RADIal",
+  "frame": "RECORD@2020-11-22_12.20.50_005531",
+  "edge_cells": 448,
+  "clusters": 1,
+  "clusters_ge_cmin": 1,
+  "kept_cells": 448
+ },
+ {
+  "dataset": "RADIal",
+  "frame": "RECORD@2020-11-22_12.56.17_014028",
+  "edge_cells": 448,
+  "clusters": 1,
+  "clusters_ge_cmin": 1,
+  "kept_cells": 448
+ },
+ {
+  "dataset": "Boreas",
+  "frame": "boreas-2021-04-08-12-44-006_1617900403772713",
+  "edge_cells": 333,
+  "clusters": 34,
+  "clusters_ge_cmin": 33,
+  "kept_cells": 332
+ },
+ {
+  "dataset": "Boreas",
+  "frame": "boreas-2021-04-08-12-44-040_1617901075284612",
+  "edge_cells": 380,
+  "clusters": 29,
+  "clusters_ge_cmin": 28,
+  "kept_cells": 379
+ },
+ {
+  "dataset": "Boreas",
+  "frame": "boreas-2021-04-08-12-44-023_1617900745778453",
+  "edge_cells": 438,
+  "clusters": 31,
+  "clusters_ge_cmin": 31,
+  "kept_cells": 438
+ }
+]
